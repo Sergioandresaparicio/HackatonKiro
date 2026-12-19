@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Service Desk Spec & Tasks Sync",
+  "description": "Verifica que tasks.md y los contratos API-UI estén sincronizados al finalizar cambios.",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Antes de cerrar la tarea, verifica que .kiro/specs/**/tasks.md tenga marcadas con [x] únicamente las tareas implementadas y verificadas, y que todos los endpoints modificados estén consumidos correctamente en frontend."
+  }
+}

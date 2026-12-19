@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Service Desk Frontend Syntax & Case Check",
+  "description": "Valida sintaxis JS y coincidencia exacta de rutas al modificar archivos del frontend.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["frontend/**/*.js", "frontend/**/*.html"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se modificó un archivo del frontend. Valida sintaxis JS con node --check y comprueba que todas las rutas HTML e imports JS coincidan en mayúsculas/minúsculas con ./Scripts/, ./Assets/Icons/, ./Assets/Static/ y ./stylesheet/."
+  }
+}

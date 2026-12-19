@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Service Desk Backend Tests",
+  "description": "Ejecuta las pruebas de Gradle cuando se modifican archivos Java del backend.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["backend/src/**/*.java"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se modificó código Java en backend/src. Ejecuta las pruebas del backend con Gradle (./gradlew test o .\\gradlew.bat test) y verifica que compile sin advertencias ni fallos."
+  }
+}
