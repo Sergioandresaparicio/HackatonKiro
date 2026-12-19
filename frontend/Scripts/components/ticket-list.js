@@ -5,7 +5,7 @@
  * `scope="queue"` solo ajusta los textos (cola general del portal técnico).
  * Requirements 16.6, 20.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import { listTickets } from "../services/ticket.service.js";
 import {
   STATUS_LABELS,
@@ -105,8 +105,8 @@ class SdTicketList extends HTMLElement {
     const options = Object.entries(STATUS_LABELS)
       .map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`)
       .join("");
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<header class="toolbar">
         <h2 class="sd-dialog__title" id="tl-title">${escapeHtml(this.#heading())}</h2>
         <span class="toolbar__spacer"></span>

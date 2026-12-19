@@ -3,7 +3,7 @@
  * Lista de tickets (listbox) y panel de técnicos ordenados por menor carga.
  * Requirements 16.1–16.5, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import {
   listTickets,
   getTicketById,
@@ -112,8 +112,8 @@ class SdTicketAssign extends HTMLElement {
   // ---------- Render ----------
 
   #renderShell() {
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<p class="notice notice--success" data-region="notice" role="status"></p>
       <section data-region="content" aria-live="polite"></section>`,
     );

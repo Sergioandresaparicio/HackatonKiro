@@ -2,7 +2,7 @@
  * <sd-change-password-modal>: cambio de contraseña obligatorio (primer ingreso) o voluntario.
  * Requirements 11.1–11.7, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import { apiRequest } from "../config/http-client.js";
 import { PASSWORD_MIN, validatePassword } from "../validators/new-user.validator.js";
 import { MESSAGES } from "../constants/messages.es.js";
@@ -87,8 +87,8 @@ class SdChangePasswordModal extends HTMLElement {
   }
 
   #render() {
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<dialog id="change-pwd-dialog" class="sd-dialog" aria-labelledby="change-pwd-title" aria-describedby="change-pwd-intro">
         <form class="pwd-form" novalidate>
           <header class="sd-dialog__header">

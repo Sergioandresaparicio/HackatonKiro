@@ -1,5 +1,7 @@
 # Service Desk
 
+Developers: Sergio Aparicio, Jhon Reyes, Juan Diego leon, kiro.
+
 **Service Desk** es la plataforma web de mesa de ayuda de la organización: recepción,
 priorización, asignación, seguimiento y resolución de incidencias (tickets), con administración
 granular de usuarios, roles y permisos (RBAC).

@@ -4,7 +4,7 @@
  * API pública: `setFilter(status)` y `reload()`.
  * Requirements 17.2, 17.4–17.7, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import {
   listTickets,
   getTicketById,
@@ -144,8 +144,8 @@ class SdAssignedTickets extends HTMLElement {
         aria-controls="assigned-panel" aria-selected="false" tabindex="-1">${escapeHtml(FILTER_LABELS[f])}</button>`
     ).join("");
 
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<div class="assigned__layout">
         <div class="assigned__header">
           <div class="tabs" role="tablist" aria-label="Filtrar tickets por estado">${tabs}</div>

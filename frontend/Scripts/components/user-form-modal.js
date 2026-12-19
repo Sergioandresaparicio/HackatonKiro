@@ -3,7 +3,7 @@
  * Expone `open()` y `close()`; emite `user-created` con el usuario creado.
  * Requirements 12.5, 12.6, 12.7, 12.9, 12.10, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import { createUser } from "../services/user.service.js";
 import { listAssignableRoles } from "../services/role.service.js";
 import { listPermissions } from "../services/permission.service.js";
@@ -86,8 +86,8 @@ class SdUserFormModal extends HTMLElement {
 
   #renderShell() {
     const L = USERS_MESSAGES.labels;
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<dialog class="modal sd-dialog" aria-labelledby="ufm-title">
         <form class="ufm-form" novalidate>
           <header class="sd-dialog__header">
