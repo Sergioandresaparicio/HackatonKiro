@@ -610,6 +610,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797714435621
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714604427
       }
     ],
     "5.1 Crear `index.html` (login, `#register-dialog`, `<sd-change-password-modal>`, Logo1/Logo2) y `Scripts/main.js` (payload `@`, `/api/auth/me`, sesión, primer ingreso, `getRedirectUrlForRole` sobre `homeForRole`)": [
@@ -617,6 +622,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600226
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714631829
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714766960
       }
     ],
     "5.2 Crear las 7 páginas del Admin_Portal con Page_Shell y `data-portal=\"admin\"`, incluida `superadmin.html` con `#revenue-chart-template`, y `pages/new-user.js` (orquestación de eventos)": [
@@ -624,6 +639,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600331
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714647292
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714768457
       }
     ],
     "5.3 Crear `technician.html` con las 4 secciones por hash y `data-portal=\"technician\"`": [
@@ -631,6 +656,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600468
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714658755
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714769441
       }
     ],
     "5.4 Crear `user.html`, `create-ticket.html`, `my-tickets.html` con `data-portal=\"user\"` y `pages/user-overview.js`, `pages/create-ticket.js`, `pages/my-tickets.js`": [
@@ -638,6 +673,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600572
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714671586
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714770473
       }
     ],
     "5.5 Prueba de integración UI↔API con backend `dev` y `npx serve frontend -l 5500`: sin 404, login/registro, primer ingreso, guard por rol, logout, CRUD de usuarios, catálogo, técnicos, asignación y ciclo `OPEN → CLOSED`; reportar como \"no ejecutada\" lo que no pueda correrse": [
@@ -645,6 +690,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600681
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714790329
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715153995
       }
     ],
     "5.6 Verificar exact-case de las 12 páginas, `node --check` y crear el commit `feat(frontend-pages): build static html views and page entrypoints`": [
@@ -652,6 +707,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600789
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715163747
       }
     ],
     "6.1 Actualizar `README.md` con las 3 opciones de servido en el puerto 5500, la advertencia `file://`, la tabla de 12 páginas y roles, la tabla de 11 modales y el resumen de Kiro Powers": [
@@ -796,6 +856,13 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797713877634
+      }
+    ],
+    "4. Hito 4: Web Components y modales `<dialog>`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714604620
       }
     ]
   }

@@ -363,3 +363,44 @@ Si el backend o un binario MCP no están disponibles, la prueba correspondiente 
      devuelve `string[]`; `permission.service.js` debe normalizar ambos a objetos `{ name }`
      (Requirement 9.6).
 - **Pendiente:** repetir la verificación contra `/v3/api-docs` con el backend en perfil `dev` (Hito 7).
+
+## Integration Test Results (Hito 5)
+
+**Fecha:** 2026-12-19 · Tarea 5.5 · scripts one-off fuera del repositorio (`%TEMP%\sd-e2e`).
+
+- **Servidor estático:** `npx serve frontend -l 5500`. Crawler Node sobre las 12 páginas siguiendo
+  `src`/`href`, `@import`/`url()`, `import` estáticos y dinámicos, `new URL(..., import.meta.url)` y
+  `attachStyles()`: **94 URLs, 94 × 200, 0 × 404**, sin discrepancias de mayúsculas en disco
+  (12 HTML, 23 CSS, 42 JS, 16 SVG). Los 18 assets pedidos directamente: 18 × 200.
+  `Assets/Icons/user-logo.svg` y `Assets/Static/logo-brand.png` existen pero ninguna página los referencia.
+- **Backend:** PostgreSQL respondía en 5432, pero la clave del superadmin de `dev` sale de
+  `${ADMIN_PASSWORD:...}` y no era legible. Por decisión del usuario se usó **H2 efímero**:
+  `bootJar` + H2 de la caché de Gradle (`PropertiesLauncher`, `loader.path`), puerto 8051, perfil
+  `e2e`, y admin y secreto JWT temporales pasados por argumentos. La BD `dev` no se tocó.
+- **API E2E con los servicios reales del frontend** (`config/http-client.js`, `services/*.js`,
+  `modules/login-form.js`; `sessionStorage`/`location` simulados): **37/37 PASS**.
+  - Auth: login por username y por email (devuelve el username canónico), `/api/auth/me`, registro
+    `USER` (`mustChangePassword=false`), clave débil → 400, clave errónea → 401.
+  - Primer ingreso: técnico creado con `createUser` (`mustChangePassword=true`), `change-password`,
+    nuevo login sin la marca.
+  - Catálogo: `createPermission`, `createRole`, añadir y quitar permisos de un rol, `listPermissions`
+    (21), `listAssignableRoles`; `assignPermission`/`removePermission` por usuario.
+  - Técnicos: `listTechnicians`, `listAvailableTechnicians`, `updateTechnicianProfile`.
+  - Tickets: alta con valores ES (`REDES/ALTA`) y EN normalizados (`ACCESS/CRITICAL` → `ACCESOS/CRITICA`),
+    edición en `OPEN`, `assign`, `reassign` (sin justificación → 400), `START_PROGRESS`, `RESOLVE`,
+    `CONFIRM_CLOSE`. Historial `OPEN→ASSIGNED→ASSIGNED→IN_PROGRESS→RESOLVED→CLOSED`.
+  - Comentarios: el `USER` no ve los `INTERNAL` y el admin sí; comentar en `CLOSED` → 400.
+  - `getDashboardStats` y `groupByMonth` (12 meses, suma 2). `USER` en un endpoint de admin → 403.
+  - `resetUserPassword` (`mustChangePassword=true`), `updateUser`, `deleteUser` de un USER sin
+    historial → 200; `deleteTechnician` de un técnico con historial → 409.
+  - 401 con token inválido: `handleUnauthorized` vacía la sesión y hace `replace("./index.html")`;
+    en `/index.html` no redirige.
+  - CORS: con `Origin: http://localhost:5500`, el preflight y el GET devuelven 200 con
+    `Access-Control-Allow-Origin: http://localhost:5500`.
+- **Contrato `/v3/api-docs`:** 33 paths y 40 operaciones = 34 lógicas + 6 alias no consumidos
+  (`PATCH .../assign`, `PATCH .../status`, 3 × `/api/users/technicians*`, `GET /api/reports/summary`).
+  Las 34 aparecen en `frontend/Scripts/`. `assignRole` y `GET /api/user/permissions` (fallback) no se
+  ejercitaron en el script.
+- **No ejecutada (sin navegador):** flujos de UI con clics (formularios, modales, guards por rol en
+  página, logout, navegación por hash). No había navegador headless y no se instaló ninguno.
+- **Defectos:** no se encontraron en el frontend ni en el backend. No se cambió código.

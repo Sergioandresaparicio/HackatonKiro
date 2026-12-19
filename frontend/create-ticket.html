@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service Desk · Crear ticket</title>
+    <link rel="icon" type="image/svg+xml" href="./Assets/favicon.svg">
+    <link rel="stylesheet" href="./stylesheet/main.css">
+    <script type="module" src="./Scripts/modules/sidebar-toggle.js"></script>
+    <script type="module" src="./Scripts/pages/create-ticket.js"></script>
+  </head>
+  <body data-portal="user">
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <div class="superadmin-layout" data-shell>
+      <aside id="sidebar" class="sidebar" data-sidebar aria-label="Navegación principal">
+        <div class="superadmin-brand">
+          <img class="superadmin-brand__logo" src="./Assets/favicon.svg" alt="" width="32" height="32">
+          <span class="superadmin-brand__name">SERVICE DESK</span>
+        </div>
+        <nav class="superadmin-nav" aria-label="Portal de usuario">
+          <a class="superadmin-nav-link" href="./user.html">
+            <img class="superadmin-nav-link__icon" src="./Assets/Icons/dashboard.svg" alt="" width="20" height="20">
+            <span>Inicio</span>
+          </a>
+          <a class="superadmin-nav-link superadmin-nav-link--active" href="./create-ticket.html" aria-current="page">
+            <img class="superadmin-nav-link__icon" src="./Assets/Icons/assign.svg" alt="" width="20" height="20">
+            <span>Crear ticket</span>
+          </a>
+          <a class="superadmin-nav-link" href="./my-tickets.html">
+            <img class="superadmin-nav-link__icon" src="./Assets/Icons/user.svg" alt="" width="20" height="20">
+            <span>Mis tickets</span>
+          </a>
+          <a id="nav-logout" class="superadmin-nav-link superadmin-nav-link--danger" href="./index.html">
+            <img class="superadmin-nav-link__icon" src="./Assets/Icons/logout.svg" alt="" width="20" height="20">
+            <span>Cerrar sesión</span>
+          </a>
+        </nav>
+      </aside>
+      <div class="sidebar-backdrop" data-sidebar-backdrop hidden></div>
+      <div class="app-shell__main">
+        <header class="app-header">
+          <button type="button" class="app-header__toggle btn btn--icon btn--ghost" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+            <img src="./Assets/Icons/menu.svg" alt="" width="20" height="20">
+          </button>
+          <nav class="app-header__crumbs" aria-label="Migas de pan">
+            <ol>
+              <li>Mi espacio</li>
+              <li aria-current="page">Crear ticket</li>
+            </ol>
+          </nav>
+          <div class="app-header__user">
+            <span id="header-role" class="app-header__role"></span>
+            <span id="header-avatar" class="app-header__avatar" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main id="main-content" class="app-main" tabindex="-1">
+          <header class="page-header">
+            <div class="page-header__text">
+              <h1 class="page-title">Crear ticket</h1>
+              <p class="page-subtitle">Describe la incidencia con su categoría y prioridad para que el equipo técnico la atienda.</p>
+            </div>
+          </header>
+          <sd-user-portal mode="create-ticket"></sd-user-portal>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

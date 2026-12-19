@@ -78,7 +78,7 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x] 3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`
     - _Requirements: 23.1, 23.8, 23.9_
 
-- [ ] 4. Hito 4: Web Components y modales `<dialog>`
+- [x] 4. Hito 4: Web Components y modales `<dialog>`
   - [x] 4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)
     - _Requirements: 8.3, 9.1, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7_
   - [x] 4.2 Implementar `<sd-user-list>` (`reload`, `notify`, `user-add-requested`) y `<sd-user-form-modal>` con `dialog.modal` (roles sin `ADMIN`, ocultar permisos heredados, `user-created`)
@@ -97,21 +97,21 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
     - _Requirements: 8.5, 8.6, 8.7, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9, 19.3_
   - [x] 4.9 Implementar `RevenueChart` (template, 4 KPIs, 12 meses reales del año actual, tooltip por puntero y foco, estado `empty`)
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5_
-  - [-] 4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`
+  - [x] 4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 23.8_
 
 - [ ] 5. Hito 5: páginas HTML y controladores
-  - [~] 5.1 Crear `index.html` (login, `#register-dialog`, `<sd-change-password-modal>`, Logo1/Logo2) y `Scripts/main.js` (payload `@`, `/api/auth/me`, sesión, primer ingreso, `getRedirectUrlForRole` sobre `homeForRole`)
+  - [x] 5.1 Crear `index.html` (login, `#register-dialog`, `<sd-change-password-modal>`, Logo1/Logo2) y `Scripts/main.js` (payload `@`, `/api/auth/me`, sesión, primer ingreso, `getRedirectUrlForRole` sobre `homeForRole`)
     - _Requirements: 7.2, 8.3, 9.1, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10_
-  - [~] 5.2 Crear las 7 páginas del Admin_Portal con Page_Shell y `data-portal="admin"`, incluida `superadmin.html` con `#revenue-chart-template`, y `pages/new-user.js` (orquestación de eventos)
+  - [x] 5.2 Crear las 7 páginas del Admin_Portal con Page_Shell y `data-portal="admin"`, incluida `superadmin.html` con `#revenue-chart-template`, y `pages/new-user.js` (orquestación de eventos)
     - _Requirements: 3.3, 4.8, 12.4, 12.8, 19.1_
-  - [~] 5.3 Crear `technician.html` con las 4 secciones por hash y `data-portal="technician"`
+  - [x] 5.3 Crear `technician.html` con las 4 secciones por hash y `data-portal="technician"`
     - _Requirements: 3.3, 17.1, 17.2_
-  - [~] 5.4 Crear `user.html`, `create-ticket.html`, `my-tickets.html` con `data-portal="user"` y `pages/user-overview.js`, `pages/create-ticket.js`, `pages/my-tickets.js`
+  - [x] 5.4 Crear `user.html`, `create-ticket.html`, `my-tickets.html` con `data-portal="user"` y `pages/user-overview.js`, `pages/create-ticket.js`, `pages/my-tickets.js`
     - _Requirements: 3.3, 18.2_
-  - [~] 5.5 Prueba de integración UI↔API con backend `dev` y `npx serve frontend -l 5500`: sin 404, login/registro, primer ingreso, guard por rol, logout, CRUD de usuarios, catálogo, técnicos, asignación y ciclo `OPEN → CLOSED`; reportar como "no ejecutada" lo que no pueda correrse
+  - [x] 5.5 Prueba de integración UI↔API con backend `dev` y `npx serve frontend -l 5500`: sin 404, login/registro, primer ingreso, guard por rol, logout, CRUD de usuarios, catálogo, técnicos, asignación y ciclo `OPEN → CLOSED`; reportar como "no ejecutada" lo que no pueda correrse
     - _Requirements: 3.6, 6.7, 7.3, 7.4, 7.5, 10.4, 16.5, 17.6, 18.7_
-  - [~] 5.6 Verificar exact-case de las 12 páginas, `node --check` y crear el commit `feat(frontend-pages): build static html views and page entrypoints`
+  - [-] 5.6 Verificar exact-case de las 12 páginas, `node --check` y crear el commit `feat(frontend-pages): build static html views and page entrypoints`
     - _Requirements: 3.5, 23.1, 23.8, 23.9_
 
 - [ ] 6. Hito 6: README

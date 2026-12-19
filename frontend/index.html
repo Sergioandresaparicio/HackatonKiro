@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Service Desk: inicia sesión o crea tu cuenta para gestionar tus incidencias técnicas.">
+  <title>Service Desk · Iniciar sesión</title>
+  <link rel="icon" type="image/svg+xml" href="./Assets/favicon.svg">
+  <link rel="stylesheet" href="./stylesheet/main.css">
+  <script type="module" src="./Scripts/main.js"></script>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-brand" aria-label="Service Desk">
+      <img class="login-brand__logo login-brand__logo--desktop" src="./Assets/Static/Logo2.svg" alt="Logotipo de Service Desk" width="420" height="120">
+      <img class="login-brand__logo login-brand__logo--mobile" src="./Assets/Static/Logo1.svg" alt="Logotipo de Service Desk" width="72" height="72">
+      <p class="login-brand__title">Service Desk</p>
+      <p class="login-brand__tagline">Mesa de ayuda: registra, prioriza y resuelve incidencias técnicas en un solo lugar.</p>
+    </section>
+
+    <section class="login-card" aria-labelledby="login-title">
+      <header>
+        <h1 id="login-title" class="login-card__title">Iniciar sesión</h1>
+        <p class="login-card__subtitle">Accede con tu usuario o correo electrónico.</p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <p id="login-notice" class="notice notice--success" role="status" aria-live="polite"></p>
+
+        <div class="field">
+          <label class="field__label" for="username">Usuario o correo</label>
+          <input class="field__input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Contraseña</label>
+          <div class="password-field">
+            <input class="field__input" id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-target="password" aria-label="Mostrar contraseña">
+              <img src="./Assets/Icons/icon-visibility.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="login-error" role="alert" aria-live="assertive"></p>
+
+        <button id="login-submit" class="btn btn--primary" type="submit">Ingresar</button>
+      </form>
+
+      <p class="login-footer">
+        ¿No tienes cuenta?
+        <button id="open-register" type="button" aria-haspopup="dialog" aria-controls="register-dialog">Crear cuenta</button>
+      </p>
+    </section>
+  </main>
+
+  <dialog id="register-dialog" class="sd-dialog" aria-labelledby="register-title">
+    <form id="register-form" novalidate>
+      <header class="sd-dialog__header">
+        <h2 id="register-title" class="sd-dialog__title">Crear cuenta</h2>
+      </header>
+
+      <div class="sd-dialog__body">
+        <div class="field">
+          <label class="field__label" for="reg-username">Usuario</label>
+          <input class="field__input" id="reg-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="50" required aria-describedby="reg-username-error">
+          <p id="reg-username-error" class="field__error" data-error-for="reg-username"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-email">Correo electrónico</label>
+          <input class="field__input" id="reg-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="reg-email-error">
+          <p id="reg-email-error" class="field__error" data-error-for="reg-email"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-password">Contraseña</label>
+          <div class="password-field">
+            <input class="field__input" id="reg-password" name="password" type="password" autocomplete="new-password" required aria-describedby="reg-password-hint reg-password-error">
+            <button class="password-toggle" type="button" data-target="reg-password" aria-label="Mostrar contraseña">
+              <img src="./Assets/Icons/icon-visibility.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+          <p id="reg-password-hint" class="field__hint">Mínimo 6 caracteres, una mayúscula y un carácter especial.</p>
+          <p id="reg-password-error" class="field__error" data-error-for="reg-password"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-confirm-password">Confirmar contraseña</label>
+          <div class="password-field">
+            <input class="field__input" id="reg-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required aria-describedby="reg-confirm-password-error">
+            <button class="password-toggle" type="button" data-target="reg-confirm-password" aria-label="Mostrar contraseña">
+              <img src="./Assets/Icons/icon-visibility.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+          <p id="reg-confirm-password-error" class="field__error" data-error-for="reg-confirm-password"></p>
+        </div>
+
+        <p id="register-error" class="notice notice--error" role="alert" aria-live="assertive"></p>
+      </div>
+
+      <footer class="sd-dialog__footer">
+        <button id="register-cancel" class="btn btn--ghost" type="button">Cancelar</button>
+        <button id="register-submit" class="btn btn--primary" type="submit">Registrarme</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <sd-change-password-modal></sd-change-password-modal>
+</body>
+</html>
