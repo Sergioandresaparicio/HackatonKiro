@@ -1,4 +1,4 @@
-# HackatonKiro — Service Desk
+# Service Desk
 
 **Service Desk** es la plataforma web de mesa de ayuda de la organización: recepción,
 priorización, asignación, seguimiento y resolución de incidencias (tickets), con administración
