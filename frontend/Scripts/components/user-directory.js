@@ -15,9 +15,8 @@ import { listAssignableRoles } from "../services/role.service.js";
 import { toUserViews } from "../mappers/user-view.mapper.js";
 import { PASSWORD_PATTERN, validateEmail, validatePassword } from "../validators/new-user.validator.js";
 import { USERS_MESSAGES as M } from "../constants/messages.users.es.js";
+import { portalForRole } from "../modules/sidebar-toggle.js";
 
-/** Roles excluidos del directorio (administradores y técnicos, con sus alias). */
-const EXCLUDED_ROLES = new Set(["ADMIN", "SUPERADMIN", "TECHNICIAN", "TECH", "TECNICO"]);
 const SUCCESS_TIMEOUT_MS = 4000;
 const DEFAULT_TEMP_PASSWORD = "Temporal123!";
 
@@ -181,7 +180,7 @@ class SdUserDirectory extends HTMLElement {
       ]);
       if (requestId !== this.#requestId) return;
       this.#roles = Array.isArray(roles) ? roles : [];
-      this.#users = toUserViews(users, this.#roles).filter((u) => !EXCLUDED_ROLES.has(u.role));
+      this.#users = toUserViews(users, this.#roles).filter((u) => portalForRole(u.role) === "user");
       this.#renderTable();
     } catch (err) {
       if (requestId !== this.#requestId) return;

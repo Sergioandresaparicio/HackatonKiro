@@ -44,7 +44,7 @@
 }
 
 .kpi {
-  --kpi-accent: var(--sd-color-signal-coral);
+  --sd-kpi-accent: var(--sd-color-signal-coral);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -61,7 +61,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: var(--kpi-accent);
+  background: var(--sd-kpi-accent);
 }
 
 .kpi__label {
@@ -79,7 +79,7 @@
   font-size: var(--sd-font-size-2xl);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--kpi-accent);
+  color: var(--sd-kpi-accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -89,8 +89,8 @@
   color: var(--sd-color-text-subtle);
 }
 
-.kpi--coral { --kpi-accent: var(--sd-color-signal-coral); }
-.kpi--cyan { --kpi-accent: var(--sd-color-data-cyan); }
-.kpi--violet { --kpi-accent: var(--sd-color-data-violet); }
-.kpi--emerald { --kpi-accent: var(--sd-color-data-emerald); }
-.kpi--amber { --kpi-accent: var(--sd-color-data-amber); }
+.kpi--coral { --sd-kpi-accent: var(--sd-color-signal-coral); }
+.kpi--cyan { --sd-kpi-accent: var(--sd-color-data-cyan); }
+.kpi--violet { --sd-kpi-accent: var(--sd-color-data-violet); }
+.kpi--emerald { --sd-kpi-accent: var(--sd-color-data-emerald); }
+.kpi--amber { --sd-kpi-accent: var(--sd-color-data-amber); }

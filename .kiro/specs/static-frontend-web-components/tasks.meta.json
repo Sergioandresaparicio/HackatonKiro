@@ -746,6 +746,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797715492783
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715521616
       }
     ],
     "7.1 Ejecutar `node --check` sobre todo `frontend/Scripts/**/*.js`, `node --test tests/frontend` si existe, y contar el inventario (12 HTML, 18 assets, 23 CSS, 42 JS, sin `package.json` ni `node_modules/`)": [
@@ -753,6 +758,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601138
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715534774
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715742503
       }
     ],
     "7.2 Ejecutar la verificación exact-case de `src`, `href`, `import`, `@import` y `attachStyles()` con un script de Node de un solo uso": [
@@ -760,6 +775,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601258
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715541263
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715743998
       }
     ],
     "7.3 Auditar seguridad y modales: 0 `alert(`/`confirm(`/`prompt(`, 0 `innerHTML` sin `escapeHtml`, 0 `showModal()` sin `!x.open`, 11/11 modales con `aria-labelledby`, y `main.js`/`sidebar-toggle.js` usando el mismo `homeForRole`": [
@@ -767,6 +792,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601417
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715552786
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715745486
       }
     ],
     "7.4 Confirmar los 34 endpoints en `frontend/Scripts/` y contrastar con `/v3/api-docs` vía MCP `fetch` si el backend está en ejecución": [
@@ -774,6 +809,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601523
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715560313
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715746985
       }
     ],
     "7.5 Auditar la marca (0 nombres o prefijos ajenos a Service Desk en `frontend/`, `README.md`, `.kiro/`)": [
@@ -781,6 +826,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601630
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715567342
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715747727
       }
     ],
     "7.6 Ejecutar `./gradlew clean test` y sincronizar `.kiro/specs/**/tasks.md`, steering, hooks y skills, marcando `[x]` solo lo implementado y verificado": [
@@ -788,6 +843,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601739
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715767228
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797716055459
       }
     ],
     "7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio": [
@@ -795,6 +860,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601850
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797716072975
       }
     ],
     "1. Hito 1: extender la configuración `.kiro/`": [
@@ -890,6 +960,13 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797715277969
+      }
+    ],
+    "6. Hito 6: README": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797715521792
       }
     ]
   }

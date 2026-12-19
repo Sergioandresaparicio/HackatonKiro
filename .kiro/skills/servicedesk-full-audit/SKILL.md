@@ -17,6 +17,7 @@ cd backend
 
 - Revisa que no haya líneas `warning:` del compilador (`-Xlint:all` está activo).
 - Confirma en `build/test-results/test/*.xml`: `JwtUtilTests` = 2 tests, `ServiceDeskApplicationTests` = 22 tests (CP-01–CP-22), 0 fallos.
+- Si Gradle reporta `:test NO-SOURCE` (no existe `backend/src/test/java`), indícalo como bloqueo: no hay XML de resultados y las pruebas CP no se ejecutaron.
 
 ## 2. Cobertura de endpoints (34 lógicos, 10 controladores)
 
@@ -185,7 +186,7 @@ Get-ChildItem frontend -Filter *.html | ForEach-Object {
 ## 12. Pruebas de propiedades (opcional)
 
 ```bash
-node --test tests/frontend   # node:test, sin npm; los archivos viven fuera de frontend/
+node --test "tests/frontend/**/*.test.mjs"   # node:test, sin npm; los archivos viven fuera de frontend/
 ```
 
 - Reporta el número real de pruebas y fallos; si `tests/frontend/` no existe todavía, indícalo.

@@ -306,7 +306,7 @@ Para todo mapa no vacío `errors` de cadenas, `extractMessage({ errors }, 400)` 
 Las propiedades 1–5 se prueban con `node:test` (incluido en Node, sin npm) en `tests/frontend/*.test.mjs`
 en la raíz del repositorio, fuera de `frontend/`, para no romper la regla zero-build. Un generador
 aleatorio con semilla fija (`tests/frontend/gen.mjs`) produce al menos 100 casos por propiedad y
-reporta la semilla y el contraejemplo al fallar. Se ejecutan con `node --test tests/frontend`.
+reporta la semilla y el contraejemplo al fallar. Se ejecutan con `node --test "tests/frontend/**/*.test.mjs"`.
 Por eso `modules/sidebar-toggle.js` solo toca `document` dentro de `init()`, invocado cuando
 `typeof document !== "undefined"`, y puede importarse en Node.
 
@@ -335,7 +335,7 @@ Si el backend o un binario MCP no están disponibles, la prueba correspondiente 
   devolvió código `000` (exit 7, conexión rechazada: backend detenido). El MCP `fetch` rechazó la URL
   porque `localhost` resuelve a `::1` y el servidor no se lanzó con `--allow-private-ips`.
   `.kiro/settings/mcp.json` declara `postgres`, `fetch` y `context7`; no se modificó.
-- **Fuente usada:** anotaciones `@*Mapping` de los 9 controladores y los `record` DTO de
+- **Fuente usada:** anotaciones `@*Mapping` de los 10 controladores y los `record` DTO de
   `backend/src/main/java/com/servicedesk/api` (`domain/dto`, `modules/*/dto`, `modules/*/enums`).
 - **Endpoints:** 34 lógicos confirmados con sus métodos: auth 4, catálogo 6, `/api/user` 10,
   tickets 4, assign 1, reassign 1, transitions 1, comments 2, history 1, dashboard 1, técnicos 3.

@@ -34,7 +34,7 @@ inclusion: always
 │       │       ├── config/         # SecurityConfig, JwtFilter, JwtUtil, CorsConfig, OpenApiConfig, ...
 │       │       └── controller/     # AuthController, UserController, SecurityCatalogController
 │       ├── main/resources/         # application*.properties, banner.txt, db/postgresql/*.sql
-│       └── test/java/com/servicedesk/api/  # ServiceDeskApplicationTests, JwtUtilTests
+│       └── test/resources/         # application-test.properties (ServiceDeskApplicationTests y JwtUtilTests aún no están en el repositorio)
 └── frontend/
     ├── index.html, superadmin.html, newuser.html, userlist.html, roleselector.html,
     │   techguys.html, assignation.html, ticketlist.html, technician.html,
@@ -216,6 +216,8 @@ Linux o GitHub Pages devuelve `404`.
 ### Nombres
 
 - Custom Elements con prefijo `sd-*`: `<sd-user-list>`, `<sd-ticket-assign>`, `<sd-user-portal>`, ...
-- Tokens CSS con prefijo `--sd-*`, definidos solo en `stylesheet/tokens.css`.
-- Las pruebas `node:test` viven en `tests/frontend/` y se ejecutan con `node --test tests/frontend`;
+- Tokens CSS con prefijo `--sd-*`: los globales se definen solo en `stylesheet/tokens.css`; las variables
+  privadas de un componente (por ejemplo `--sd-kpi-accent` en `card.css` o `--sd-badge-color` en
+  `shadow-theme.css`) también usan `--sd-*` y se declaran en la hoja de ese componente.
+- Las pruebas `node:test` viven en `tests/frontend/` y se ejecutan con `node --test "tests/frontend/**/*.test.mjs"`;
   nunca dentro de `frontend/`.

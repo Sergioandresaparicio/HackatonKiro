@@ -65,7 +65,8 @@ inclusion: always
 ### Stack estricto
 
 - HTML5 semántico.
-- CSS3 con custom properties `--sd-*` definidas en `stylesheet/tokens.css`.
+- CSS3 con custom properties `--sd-*`: tokens globales en `stylesheet/tokens.css` y variables privadas
+  de componente (también `--sd-*`) en su propia hoja de `stylesheet/components/`.
 - JavaScript ES6+ nativo con `<script type="module">`.
 - Web Components v1 con Shadow DOM abierto (`attachShadow({ mode: "open" })`).
 - Modales con el elemento nativo `<dialog>`.
@@ -84,4 +85,4 @@ inclusion: always
 
 - Las pruebas basadas en propiedades usan `node:test` (incluido en Node, sin npm) y viven en
   `tests/frontend/*.test.mjs`, en la raíz del repositorio y fuera de `frontend/`.
-- Se ejecutan con `node --test tests/frontend`.
+- Se ejecutan con `node --test "tests/frontend/**/*.test.mjs"`.

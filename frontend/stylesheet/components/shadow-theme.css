@@ -108,7 +108,7 @@ h1, h2, h3, h4 {
 /* Insignias */
 
 .badge {
-  --badge-color: var(--sd-color-slate-titanium-300);
+  --sd-badge-color: var(--sd-color-slate-titanium-300);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -120,22 +120,22 @@ h1, h2, h3, h4 {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--badge-color);
-  background: color-mix(in srgb, var(--badge-color) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--badge-color) 45%, transparent);
+  color: var(--sd-badge-color);
+  background: color-mix(in srgb, var(--sd-badge-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sd-badge-color) 45%, transparent);
   border-radius: var(--sd-radius-pill);
 }
 
-.badge--open { --badge-color: var(--sd-color-data-cyan); }
-.badge--assigned { --badge-color: var(--sd-color-data-violet); }
-.badge--in-progress { --badge-color: var(--sd-color-data-amber); }
-.badge--resolved { --badge-color: var(--sd-color-data-emerald); }
-.badge--closed { --badge-color: var(--sd-color-slate-titanium-300); }
+.badge--open { --sd-badge-color: var(--sd-color-data-cyan); }
+.badge--assigned { --sd-badge-color: var(--sd-color-data-violet); }
+.badge--in-progress { --sd-badge-color: var(--sd-color-data-amber); }
+.badge--resolved { --sd-badge-color: var(--sd-color-data-emerald); }
+.badge--closed { --sd-badge-color: var(--sd-color-slate-titanium-300); }
 
-.badge--priority-critica { --badge-color: var(--sd-color-signal-coral-glow); }
-.badge--priority-alta { --badge-color: var(--sd-color-data-amber); }
-.badge--priority-media { --badge-color: var(--sd-color-data-cyan); }
-.badge--priority-baja { --badge-color: var(--sd-color-data-emerald); }
+.badge--priority-critica { --sd-badge-color: var(--sd-color-signal-coral-glow); }
+.badge--priority-alta { --sd-badge-color: var(--sd-color-data-amber); }
+.badge--priority-media { --sd-badge-color: var(--sd-color-data-cyan); }
+.badge--priority-baja { --sd-badge-color: var(--sd-color-data-emerald); }
 
 .chip {
   display: inline-flex;

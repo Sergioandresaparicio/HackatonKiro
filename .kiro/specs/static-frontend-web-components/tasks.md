@@ -114,26 +114,26 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x] 5.6 Verificar exact-case de las 12 páginas, `node --check` y crear el commit `feat(frontend-pages): build static html views and page entrypoints`
     - _Requirements: 3.5, 23.1, 23.8, 23.9_
 
-- [ ] 6. Hito 6: README
+- [x] 6. Hito 6: README
   - [x] 6.1 Actualizar `README.md` con las 3 opciones de servido en el puerto 5500, la advertencia `file://`, la tabla de 12 páginas y roles, la tabla de 11 modales y el resumen de Kiro Powers
     - _Requirements: 22.1, 22.2, 22.3, 22.4_
-  - [-] 6.2 Revisar staging y crear el commit `docs(readme): document static frontend serving and kiro powers`
+  - [x] 6.2 Revisar staging y crear el commit `docs(readme): document static frontend serving and kiro powers`
     - _Requirements: 23.8, 23.9_
 
 - [ ] 7. Hito 7: bucle de auditoría y cierre
-  - [~] 7.1 Ejecutar `node --check` sobre todo `frontend/Scripts/**/*.js`, `node --test tests/frontend` si existe, y contar el inventario (12 HTML, 18 assets, 23 CSS, 42 JS, sin `package.json` ni `node_modules/`)
+  - [x] 7.1 Ejecutar `node --check` sobre todo `frontend/Scripts/**/*.js`, `node --test tests/frontend` si existe, y contar el inventario (12 HTML, 18 assets, 23 CSS, 42 JS, sin `package.json` ni `node_modules/`)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 23.1_
-  - [~] 7.2 Ejecutar la verificación exact-case de `src`, `href`, `import`, `@import` y `attachStyles()` con un script de Node de un solo uso
+  - [x] 7.2 Ejecutar la verificación exact-case de `src`, `href`, `import`, `@import` y `attachStyles()` con un script de Node de un solo uso
     - _Requirements: 3.5, 23.2_
-  - [~] 7.3 Auditar seguridad y modales: 0 `alert(`/`confirm(`/`prompt(`, 0 `innerHTML` sin `escapeHtml`, 0 `showModal()` sin `!x.open`, 11/11 modales con `aria-labelledby`, y `main.js`/`sidebar-toggle.js` usando el mismo `homeForRole`
+  - [x] 7.3 Auditar seguridad y modales: 0 `alert(`/`confirm(`/`prompt(`, 0 `innerHTML` sin `escapeHtml`, 0 `showModal()` sin `!x.open`, 11/11 modales con `aria-labelledby`, y `main.js`/`sidebar-toggle.js` usando el mismo `homeForRole`
     - _Requirements: 7.2, 20.9, 21.1, 21.5, 23.3_
-  - [~] 7.4 Confirmar los 34 endpoints en `frontend/Scripts/` y contrastar con `/v3/api-docs` vía MCP `fetch` si el backend está en ejecución
+  - [x] 7.4 Confirmar los 34 endpoints en `frontend/Scripts/` y contrastar con `/v3/api-docs` vía MCP `fetch` si el backend está en ejecución
     - _Requirements: 2.1, 2.2, 9.1, 23.4_
-  - [~] 7.5 Auditar la marca (0 nombres o prefijos ajenos a Service Desk en `frontend/`, `README.md`, `.kiro/`)
+  - [x] 7.5 Auditar la marca (0 nombres o prefijos ajenos a Service Desk en `frontend/`, `README.md`, `.kiro/`)
     - _Requirements: 23.5_
-  - [~] 7.6 Ejecutar `./gradlew clean test` y sincronizar `.kiro/specs/**/tasks.md`, steering, hooks y skills, marcando `[x]` solo lo implementado y verificado
+  - [x] 7.6 Ejecutar `./gradlew clean test` y sincronizar `.kiro/specs/**/tasks.md`, steering, hooks y skills, marcando `[x]` solo lo implementado y verificado
     - _Requirements: 1.6, 1.7, 23.6_
-  - [~] 7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio
+  - [ ] 7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio
     - _Requirements: 23.7, 23.8, 23.9, 23.10_
 
 ## Notes
