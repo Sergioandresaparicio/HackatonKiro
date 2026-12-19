@@ -47,13 +47,34 @@ public record TicketCreateRequest(
 ## 5. Servicio JS del frontend
 
 - Archivo en `frontend/Scripts/services/<recurso>.service.js`.
-- Usa `request()` de `../config/http-client.js`; nunca `fetch` directo con token manual.
+- Usa `apiRequest()` de `../config/http-client.js`; nunca `fetch` directo con token manual.
 
 ```js
+import { apiRequest } from "../config/http-client.js";
+
 export function createTicket(payload) {
-  return request("/api/tickets", { method: "POST", body: payload });
+  return apiRequest("/api/tickets", { method: "POST", body: payload });
+}
+
+export function getTicketComments(ticketId) {
+  return apiRequest(`/api/tickets/${encodeURIComponent(ticketId)}/comments`);
 }
 ```
+
+- **Todo** cambio de endpoint (alta, baja, ruta, método o DTO) se refleja en el
+  `frontend/Scripts/services/*.service.js` correspondiente **y** en la matriz de 34 endpoints de
+  `.kiro/specs/static-frontend-web-components/design.md` (sección "Servicios y matriz de endpoints").
+- `encodeURIComponent()` obligatorio en todo parámetro de ruta (`username`, `name`, `role`,
+  `permission`, `id`, `ticketId`).
+- Manejo de errores en la UI a partir de `ApiError { status, message, fieldErrors }`:
+
+| Estado | Comportamiento |
+|---|---|
+| `400` | `fieldErrors` bajo cada `[data-error-for="campo"]` + aviso general inline |
+| `401` | `http-client.js` ejecuta `sessionStorage.clear()` y redirige a `./index.html` (logout automático) |
+| `403` | aviso inline con `payload.message` o `MESSAGES.errors.byStatus[403]` |
+| `404` | aviso inline; en modales, el diálogo permanece abierto |
+| `409` | aviso inline con el conflicto de estado o unicidad; el diálogo permanece abierto |
 
 ## 6. Web Component
 
@@ -75,6 +96,12 @@ export function createTicket(payload) {
 ```powershell
 cd backend; .\gradlew.bat clean test     # 0 warnings, 100% verde
 Get-ChildItem ..\frontend\Scripts -Recurse -Filter *.js | ForEach-Object { node --check $_.FullName }
+```
+
+```bash
+(cd backend && ./gradlew clean test)
+find frontend/Scripts -name '*.js' -exec node --check {} \;
+grep -rn '/api/' frontend/Scripts/services/   # contrastar con la matriz de 34 endpoints
 ```
 
 - Actualiza el contrato en `.kiro/specs/<spec>/design.md` y marca `[x]` en `tasks.md` solo lo verificado.

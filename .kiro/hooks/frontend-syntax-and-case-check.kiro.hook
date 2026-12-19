@@ -1,14 +1,14 @@
 {
   "enabled": true,
   "name": "Service Desk Frontend Syntax & Case Check",
-  "description": "Valida sintaxis JS y coincidencia exacta de rutas al modificar archivos del frontend.",
-  "version": "1",
+  "description": "Valida sintaxis JS, rutas exact-case, modales seguros y prevención de XSS al modificar archivos JS, HTML o CSS del frontend.",
+  "version": "2",
   "when": {
     "type": "fileEdited",
-    "patterns": ["frontend/**/*.js", "frontend/**/*.html"]
+    "patterns": ["frontend/**/*.js", "frontend/**/*.html", "frontend/**/*.css"]
   },
   "then": {
     "type": "askAgent",
-    "prompt": "Se modificó un archivo del frontend. Valida sintaxis JS con node --check y comprueba que todas las rutas HTML e imports JS coincidan en mayúsculas/minúsculas con ./Scripts/, ./Assets/Icons/, ./Assets/Static/ y ./stylesheet/."
+    "prompt": "Se modificó un archivo del frontend estático de Service Desk. Verifica sobre los archivos editados y reporta solo resultados reales: (1) ejecuta node --check sobre cada archivo .js editado; (2) comprueba que cada <script src>, <link href>, <img src>, import relativo de JS, @import de CSS y argumento de attachStyles() coincida EXACTAMENTE en mayúsculas/minúsculas con el nombre en disco, usando los prefijos ./Scripts/, ./Assets/Icons/, ./Assets/Static/, ./Assets/favicon.svg y ./stylesheet/ (el argumento de attachStyles() es un archivo existente en stylesheet/components/); (3) confirma que no existe ninguna llamada a alert(, confirm( ni prompt( del navegador y que los errores se muestran inline con role=\"alert\"; (4) confirma que toda llamada a .showModal() está protegida con if (!dialog.open); (5) confirma que toda interpolación ${...} dentro de innerHTML pasa por escapeHtml() importada desde Scripts/utils/shadow-styles.js (o se usa textContent/replaceChildren); (6) en Scripts/services/*.service.js confirma que todo parámetro de ruta (username, name, role, permission, id, ticketId) se codifica con encodeURIComponent(). Corrige cualquier incumplimiento y vuelve a ejecutar node --check."
   }
 }

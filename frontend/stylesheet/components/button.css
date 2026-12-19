@@ -1,0 +1,133 @@
+/* Service Desk — botones */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sd-space-xs);
+  min-height: 40px;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font: inherit;
+  font-size: var(--sd-font-size-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border-strong);
+  border-radius: var(--sd-radius-md);
+  cursor: pointer;
+  transition: background-color var(--sd-transition-fast), border-color var(--sd-transition-fast),
+    color var(--sd-transition-fast), box-shadow var(--sd-transition-fast);
+}
+
+.btn:hover {
+  border-color: var(--sd-color-slate-titanium-500);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+.btn img,
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: var(--sd-color-signal-coral);
+  border-color: var(--sd-color-signal-coral);
+}
+
+.btn--primary:hover {
+  background: var(--sd-color-signal-coral-glow);
+  border-color: var(--sd-color-signal-coral-glow);
+}
+
+.btn--secondary {
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-elevated);
+  border-color: var(--sd-color-border-strong);
+}
+
+.btn--secondary:hover {
+  background: var(--sd-color-surface-card);
+}
+
+.btn--ghost {
+  color: var(--sd-color-slate-titanium-300);
+  background: transparent;
+  border-color: var(--sd-color-border);
+}
+
+.btn--ghost:hover {
+  color: var(--sd-color-text);
+  background: var(--sd-color-signal-coral-muted);
+  border-color: var(--sd-color-signal-coral);
+}
+
+.btn--danger {
+  color: #ffffff;
+  background: var(--sd-color-danger);
+  border-color: var(--sd-color-danger);
+}
+
+.btn--danger:hover {
+  filter: brightness(1.1);
+}
+
+.btn--sm {
+  min-height: 32px;
+  padding: var(--sd-space-xs) var(--sd-space-sm);
+  font-size: var(--sd-font-size-xs);
+}
+
+.btn--icon {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.btn--icon.btn--sm {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"],
+.btn[aria-busy="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: none;
+}
+
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.btn[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sd-btn-spin 0.8s linear infinite;
+}
+
+@keyframes sd-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn[aria-busy="true"]::before { animation: none; }
+}

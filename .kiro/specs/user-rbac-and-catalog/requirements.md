@@ -11,6 +11,10 @@ Cada usuario tiene exactamente un rol (`user_role.username` único) y opcionalme
 adicionales (`user_permission`). Las autoridades efectivas son `ROLE_<rol>` más la unión de
 permisos del rol y permisos adicionales.
 
+REQ-01 a REQ-07 describen el contrato del backend. REQ-08 resume las vistas y REQ-09 detalla el
+comportamiento de cada página, Web Component `sd-*` y modal `<dialog>` del frontend estático
+(spec `static-frontend-web-components`).
+
 ## Requirements
 
 ### REQ-01: Registro público
@@ -88,3 +92,54 @@ permisos del rol y permisos adicionales.
 5. WHEN se carga `roleselector.html`, THE SYSTEM SHALL mostrar `<sd-role-assignment>` con asignación de rol (protegiendo `ADMIN`), permisos individuales, confirmación de cambios sin guardar y catálogo para crear roles/permisos y alternar permisos por rol.
 6. WHEN se carga `techguys.html`, THE SYSTEM SHALL mostrar `<sd-technician-directory>` con `#tech-edit-dialog` y `#confirm-dialog`.
 7. WHILE no exista sesión o el rol no corresponda a la página, THE SYSTEM SHALL redirigir a `./index.html` desde `sidebar-toggle.js`, que además limpia `sessionStorage` al cerrar sesión e inyecta el botón "Cambiar clave".
+
+### REQ-09: Componentes UI de acceso y administración (detalle)
+**User Story:** Como administrador y como usuario final, quiero que cada pantalla y modal de acceso se comporte de forma predecible y segura, para operar el RBAC sin errores ni ambigüedades.
+#### Acceptance Criteria
+
+**Login (`index.html` / `main.js`)**
+1. WHEN se envía `#login-form` con un identificador que contiene `@`, THE SYSTEM SHALL enviar `POST /api/auth/login` con `{ email, identifier, password }`; en otro caso SHALL enviar `{ username, identifier, password }` preservando mayúsculas y minúsculas.
+2. WHEN el login responde `200`, THE SYSTEM SHALL invocar `GET /api/auth/me` con el token y guardar en `sessionStorage` `authToken`, `userRole`, `username` (canónico) y `currentUser` (JSON de `UserPermissionsDto`).
+3. WHEN la sesión queda guardada y no se requiere cambio de clave, THE SYSTEM SHALL redirigir a `"./" + homeForRole(userRole)`, usando la única función `homeForRole()` exportada por `modules/sidebar-toggle.js`.
+4. IF el login responde `400` o `401` o la red falla, THEN THE SYSTEM SHALL mostrar el mensaje en español inline con `role="alert"` sin usar `alert()`.
+
+**Registro (`#register-dialog`)**
+5. WHEN se envía el formulario de `#register-dialog`, THE SYSTEM SHALL validar `username` de 3 a 50 caracteres, `EMAIL_PATTERN`, `PASSWORD_PATTERN` y la coincidencia con `#reg-confirm-password` antes de llamar a `POST /api/auth/register`, mostrando cada error bajo su campo.
+6. WHEN el registro responde `201`, THE SYSTEM SHALL cerrar `#register-dialog` y rellenar `#username` del formulario de login con el usuario creado.
+7. IF el registro responde `400` o `409`, THEN THE SYSTEM SHALL mostrar los errores por campo o el mensaje inline dentro del diálogo sin cerrarlo.
+8. WHILE el registro se está enviando, THE SYSTEM SHALL bloquear `Escape` y deshabilitar el botón de envío.
+
+**Cambio de contraseña (`<sd-change-password-modal>`)**
+9. THE SYSTEM SHALL exponer `promptChangePassword({ token, username, currentPassword = "", voluntary = false })` que devuelve `Promise<boolean>` (`true` si se cambió la clave, `false` si se canceló).
+10. WHILE `voluntary` es `false`, THE SYSTEM SHALL bloquear el cierre de `#change-pwd-dialog` por `Escape` y por clic en el fondo; WHEN el usuario pulsa *Cancelar*, THE SYSTEM SHALL ejecutar `sessionStorage.clear()` y recargar `index.html`.
+11. WHEN el usuario pulsa `#header-change-pwd-btn` en una página autenticada, THE SYSTEM SHALL abrir el modal con `voluntary: true`, cancelable con *Cancelar*, `Escape` o clic en el fondo.
+12. WHEN se envía el modal, THE SYSTEM SHALL validar `PASSWORD_PATTERN`, que la nueva clave sea distinta de la actual y que coincida con su confirmación, llamar a `POST /api/auth/change-password` y mostrar los errores `400` inline con `role="alert"`.
+
+**Listado de usuarios (`<sd-user-list>`, `newuser.html`)**
+13. WHEN se carga `<sd-user-list>`, THE SYSTEM SHALL obtener `GET /api/user/all` y `GET /api/roles`, transformarlos con `toUserViews(users, rolesCatalog)` y mostrar cada usuario con una insignia de rol y sus permisos dentro de un elemento `<details>`.
+14. WHEN el administrador pulsa el botón de alta, THE SYSTEM SHALL emitir el `CustomEvent` `user-add-requested` con `{ bubbles: true, composed: true }`.
+15. THE SYSTEM SHALL exponer `reload()`, que vuelve a cargar la lista, y `notify(message)`, que muestra un aviso de éxito no bloqueante con `role="status"`.
+
+**Alta de usuario (`<sd-user-form-modal>`)**
+16. THE SYSTEM SHALL exponer `open()` y `close()` sobre un `dialog.modal` del Shadow DOM, abierto con `if (!dialog.open) dialog.showModal()`.
+17. WHEN se abre el formulario, THE SYSTEM SHALL listar los roles asignables sin `ADMIN` y, al elegir un rol, ocultar los permisos que ese rol ya hereda.
+18. WHEN se envía el formulario válido según `validateNewUser()`, THE SYSTEM SHALL llamar a `POST /api/user/add` con `mustChangePassword: true` por defecto y, ante `201`, cerrar el modal y emitir `user-created` con `{ bubbles: true, composed: true }`.
+19. WHILE el alta se está enviando, THE SYSTEM SHALL bloquear `Escape`; IF el backend responde `400`, `403` o `409`, THEN THE SYSTEM SHALL mostrar los errores inline sin cerrar el modal.
+
+**Directorio de usuarios (`<sd-user-directory>`, `userlist.html`)**
+20. WHEN se carga `<sd-user-directory>`, THE SYSTEM SHALL mostrar solo los usuarios cuyo rol no es `ADMIN` ni `TECHNICIAN`.
+21. WHEN se confirma la eliminación en `#confirm-dialog`, THE SYSTEM SHALL llamar a `DELETE /api/user/delete/{name}` y, IF responde `404` o `409`, THEN mostrar el mensaje inline dentro del diálogo.
+22. WHEN se abre `#edit-dialog`, THE SYSTEM SHALL cargar `GET /api/user/{username}/permissions`, mostrar `effectivePermissions` como chips y permitir editar `email`, `role` (sin `ADMIN`), contraseña opcional, `locked` y `disabled`, enviando `PUT /api/user/update` solo con los campos informados.
+23. WHEN se confirma `#reset-dialog`, THE SYSTEM SHALL llamar a `POST /api/user/{username}/reset-password` con la clave temporal opcional (por defecto `Temporal123!`) y mostrar el `temporaryPassword` devuelto.
+
+**Asignación de acceso y catálogo (`<sd-role-assignment>`, `roleselector.html`)**
+24. WHEN se guardan los cambios de un usuario, THE SYSTEM SHALL calcular `diffAccess(original, edited)` y ejecutar `applyAccessChanges(username, diff)`: primero `assignRole` si cambió el rol, después cada `assignPermission` y por último cada `removePermission`, en serie.
+25. THE SYSTEM SHALL proteger el rol `ADMIN`: no se ofrece como rol asignable ni se permite cambiar el rol de un usuario `ADMIN`.
+26. WHEN el administrador cambia de usuario con cambios sin guardar, THE SYSTEM SHALL abrir `dialog.confirm` con los botones *Descartar* y *Seguir editando* (este con `autofocus`); WHEN se pulsa `Escape`, THE SYSTEM SHALL cerrar el diálogo y limpiar `#pendingUsername`.
+27. WHEN el administrador crea un rol o un permiso en el catálogo, THE SYSTEM SHALL llamar a `POST /api/roles` o `POST /api/permissions` y refrescar el catálogo sin recargar la página.
+28. WHEN el administrador marca o desmarca un permiso de un rol, THE SYSTEM SHALL llamar a `PUT` o `DELETE /api/roles/{role}/permissions/{permission}`; IF responde `403` o `409`, THEN THE SYSTEM SHALL revertir la casilla y mostrar el mensaje inline.
+
+**Directorio de técnicos (`<sd-technician-directory>`, `techguys.html`)**
+29. WHEN se carga `<sd-technician-directory>`, THE SYSTEM SHALL combinar `GET /api/user/all` y `GET /api/technicians` por `username` y mostrar la disponibilidad `AVAILABLE`, `BUSY`, `ON_LEAVE` u `OFFLINE`, la especialidad y `activeTicketsCount`.
+30. WHEN se guarda `#tech-edit-dialog`, THE SYSTEM SHALL enviar `PATCH /api/technicians/{username}` con `availabilityStatus` y `specialty` (`maxlength="100"`).
+31. WHEN se confirma `#confirm-dialog`, THE SYSTEM SHALL llamar a `DELETE /api/user/delete/{name}`; IF responde `409` por historial operativo, THEN THE SYSTEM SHALL mostrar el mensaje inline sin cerrar el diálogo.

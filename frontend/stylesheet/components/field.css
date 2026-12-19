@@ -1,0 +1,146 @@
+/* Service Desk — campos de formulario y errores inline */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sd-space-md);
+}
+
+.form-grid > .field--full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-xs);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: var(--sd-font-size-sm);
+  font-weight: 600;
+  color: var(--sd-color-slate-titanium-300);
+}
+
+.field__input {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font: inherit;
+  font-size: var(--sd-font-size-md);
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-navy-deep);
+  border: 1px solid var(--sd-color-border-strong);
+  border-radius: var(--sd-radius-md);
+  transition: border-color var(--sd-transition-fast), box-shadow var(--sd-transition-fast);
+}
+
+.field__input::placeholder {
+  color: var(--sd-color-text-subtle);
+}
+
+.field__input:hover {
+  border-color: var(--sd-color-slate-titanium-500);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--sd-color-data-cyan);
+}
+
+.field__input:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+.field__input:disabled,
+.field__input[readonly] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+textarea.field__input {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.field__input {
+  cursor: pointer;
+}
+
+select.field__input option {
+  background: var(--sd-color-surface-navy-deep);
+  color: var(--sd-color-text);
+}
+
+.field__hint {
+  margin: 0;
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+}
+
+.field__error {
+  margin: 0;
+  min-height: 0;
+  font-size: var(--sd-font-size-xs);
+  font-weight: 500;
+  color: var(--sd-color-signal-coral-glow);
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.field--invalid .field__input {
+  border-color: var(--sd-color-signal-coral);
+  background: var(--sd-color-signal-coral-muted);
+}
+
+.field--invalid .field__label {
+  color: var(--sd-color-signal-coral-glow);
+}
+
+.field__counter {
+  align-self: flex-end;
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.field--invalid .field__counter {
+  color: var(--sd-color-signal-coral-glow);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text);
+  cursor: pointer;
+}
+
+.checkbox input[type="checkbox"],
+.checkbox input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sd-color-signal-coral);
+  cursor: pointer;
+}
+
+.checkbox input:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sd-space-sm);
+  margin-top: var(--sd-space-lg);
+}

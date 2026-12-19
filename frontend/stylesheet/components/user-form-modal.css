@@ -1,0 +1,78 @@
+/* <sd-user-form-modal>: dialog.modal de alta de usuario */
+:host {
+  display: block;
+}
+
+dialog.modal {
+  width: min(720px, 94vw);
+  max-height: 92vh;
+}
+
+.ufm-form {
+  display: grid;
+  gap: var(--sd-space-lg);
+}
+
+.ufm-section-title {
+  margin: 0 0 var(--sd-space-sm);
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sd-space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.perm-grid label {
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-md);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  cursor: pointer;
+  transition: border-color var(--sd-transition-fast);
+}
+
+.perm-grid label:hover {
+  border-color: var(--sd-color-border-strong);
+}
+
+.perm-grid input[type="checkbox"] {
+  accent-color: var(--sd-color-signal-coral);
+}
+
+.perm-hidden-note {
+  margin: var(--sd-space-xs) 0 0;
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+  font-style: italic;
+}
+
+@media (max-width: 960px) {
+  .perm-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .perm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  dialog.modal .sd-dialog__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

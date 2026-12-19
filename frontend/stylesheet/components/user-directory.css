@@ -1,0 +1,86 @@
+/* <sd-user-directory>: editar, restablecer clave y eliminar usuarios */
+:host {
+  display: block;
+}
+
+.ud-table .ud-col-actions,
+.ud-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.ud-actions {
+  display: inline-flex;
+  gap: var(--sd-space-xs);
+}
+
+.ud-username {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-sm);
+}
+
+.ud-email {
+  color: var(--sd-color-text-muted);
+}
+
+#confirm-dialog {
+  width: min(440px, 92vw);
+}
+
+#edit-dialog {
+  width: min(600px, 94vw);
+}
+
+#reset-dialog {
+  width: min(480px, 92vw);
+}
+
+.perm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sd-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perm-chips:empty::before {
+  content: "Sin permisos efectivos";
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+}
+
+.temp-password {
+  display: block;
+  margin: var(--sd-space-sm) 0;
+  padding: var(--sd-space-md);
+  background: var(--sd-color-surface-canvas);
+  border: 1px dashed var(--sd-color-data-cyan);
+  border-radius: var(--sd-radius-md);
+  color: var(--sd-color-data-cyan);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-lg);
+  letter-spacing: 0.06em;
+  text-align: center;
+  word-break: break-all;
+  user-select: all;
+}
+
+@media (max-width: 960px) {
+  .ud-table .ud-col-email,
+  .ud-table td.ud-col-email {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ud-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .temp-password {
+    font-size: var(--sd-font-size-md);
+  }
+}

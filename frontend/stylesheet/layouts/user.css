@@ -1,0 +1,71 @@
+/* Service Desk — variantes del Page_Shell para los portales USER y TECHNICIAN */
+
+/* Portal USER y roles personalizados: acento cyan */
+body[data-portal="user"] .sidebar {
+  background: linear-gradient(180deg, var(--sd-color-surface-navy-deep) 0%, var(--sd-color-surface-canvas) 100%);
+}
+body[data-portal="user"] .superadmin-nav-link--active,
+body[data-portal="user"] .superadmin-nav-link[aria-current="page"] {
+  background: rgba(34, 211, 238, 0.12);
+}
+body[data-portal="user"] .superadmin-nav-link--active::before,
+body[data-portal="user"] .superadmin-nav-link[aria-current="page"]::before {
+  background: var(--sd-color-data-cyan);
+}
+body[data-portal="user"] .app-header__role {
+  color: var(--sd-color-data-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  border-color: var(--sd-color-data-cyan);
+}
+
+/* Portal TECHNICIAN: acento violeta */
+body[data-portal="technician"] .sidebar {
+  background: linear-gradient(180deg, var(--sd-color-surface-navy-deep) 0%, var(--sd-color-surface-canvas) 100%);
+}
+body[data-portal="technician"] .superadmin-nav-link--active,
+body[data-portal="technician"] .superadmin-nav-link[aria-current="page"] {
+  background: rgba(157, 124, 255, 0.14);
+}
+body[data-portal="technician"] .superadmin-nav-link--active::before,
+body[data-portal="technician"] .superadmin-nav-link[aria-current="page"]::before {
+  background: var(--sd-color-data-violet);
+}
+body[data-portal="technician"] .app-header__role {
+  color: var(--sd-color-data-violet);
+  background: rgba(157, 124, 255, 0.14);
+  border-color: var(--sd-color-data-violet);
+}
+
+/* Contenido de los portales */
+body[data-portal="user"] .app-main,
+body[data-portal="technician"] .app-main {
+  max-width: 1280px;
+}
+
+/* Vistas por hash de technician.html (solo una visible) */
+.tech-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-lg);
+  min-width: 0;
+}
+.tech-view[hidden] {
+  display: none !important;
+}
+.tech-view:focus {
+  outline: none;
+}
+
+/* Bloques de resumen del portal USER */
+.portal-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-md);
+  min-width: 0;
+}
+.portal-section__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-lg);
+  font-weight: 700;
+}

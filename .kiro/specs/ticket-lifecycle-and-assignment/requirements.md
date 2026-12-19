@@ -91,3 +91,26 @@ Glosario:
 6. WHEN se renderizan los dashboards (`revenue-chart.js`, `technician-dashboard.js`, `user-dashboard.js`), THE SYSTEM SHALL graficar solo incidencias reales del año actual agrupadas por mes con tooltip interactivo.
 7. WHILE el ticket esté `CLOSED`, THE SYSTEM SHALL ocultar el formulario de comentarios.
 8. THE SYSTEM SHALL abrir diálogos con `if (!dialog.open) dialog.showModal()`, mostrar errores inline sin `alert()` y escapar con `escapeHtml()` toda interpolación en `innerHTML`.
+
+### REQ-08: Componentes UI de tickets (detalle)
+**User Story:** Como administrador, técnico o usuario, quiero que cada vista de tickets se comporte de forma predecible y segura frente a la API real, para operar incidencias sin datos simulados ni riesgos de inyección.
+#### Acceptance Criteria
+1. WHEN `<sd-ticket-assign>` se monta, THE SYSTEM SHALL cargar `GET /api/tickets` y `GET /api/technicians/available`, ofrecer solo tickets `OPEN` (`[Sin asignar]`) y `ASSIGNED` (`[Asignado a <técnico>]`) y listar los técnicos ordenados por `activeTicketsCount` ascendente mostrando carga y especialidad.
+2. WHEN el ticket seleccionado en `<sd-ticket-assign>` está `OPEN`, THE SYSTEM SHALL enviar `PUT /api/tickets/{id}/assign`; WHEN está `ASSIGNED`, THE SYSTEM SHALL exigir una justificación de 1 a 300 caracteres y enviar `PUT /api/tickets/{id}/reassign`.
+3. IF `PUT /api/tickets/{id}/assign` responde `400`, THEN THE SYSTEM SHALL recargar el ticket con `GET /api/tickets/{id}` y, si ya está `ASSIGNED`, reintentar una sola vez con `reassign`; en cualquier otro caso SHALL mostrar el error inline sin reintentar.
+4. WHEN `<sd-ticket-list>` se monta, THE SYSTEM SHALL pintar la tabla de tickets del alcance del principal con insignias `--open`, `--assigned`, `--in-progress`, `--resolved`, `--closed` y etiquetas en español de categoría, prioridad y estado.
+5. WHEN `<sd-technician-dashboard>` se monta, THE SYSTEM SHALL mostrar KPIs de `GET /api/dashboard/stats`, la curva "Rendimiento Técnico" del año actual y la cola de tickets asignados ordenada por prioridad.
+6. WHEN `<sd-assigned-tickets>` se monta, THE SYSTEM SHALL listar los tickets asignados con pestañas `ALL`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, buscador `#search-input` y método público `setFilter(status)`.
+7. WHEN se abre `#ticket-modal` en `<sd-assigned-tickets>`, THE SYSTEM SHALL ofrecer en `#lifecycle-actions` `START_PROGRESS` solo en `ASSIGNED` y `RESOLVE` solo en `IN_PROGRESS`, permitir comentarios `PUBLIC` e `INTERNAL` y mostrar el historial con `"Inicio"` cuando `previousStatus` es `null`.
+8. WHEN `<sd-user-dashboard>` se monta, THE SYSTEM SHALL mostrar los KPIs propios, la curva "Flujo de Mis Solicitudes" del año actual y las solicitudes recientes.
+9. WHEN `<sd-user-portal mode="create-ticket">` se monta, THE SYSTEM SHALL mostrar contadores `N / 150` y `N / 2000`, validar título (5–150) y descripción (10–2000) antes de enviar `POST /api/tickets` y pintar `fieldErrors` del backend bajo cada campo.
+10. WHEN `<sd-user-portal mode="my-tickets">` se monta, THE SYSTEM SHALL listar los tickets propios con pestañas `ALL`, `OPEN`, `IN_PROGRESS`, `RESOLVED`, `CLOSED` y buscador `#mt-search`, y reaccionar al cambio del atributo observado `mode`.
+11. WHEN se abre `#mt-modal` sobre un ticket `OPEN` sin técnico, THE SYSTEM SHALL permitir la edición inline y enviar `PUT /api/tickets/{id}` convirtiendo categoría y prioridad al alias de la API (`REDES→NETWORK`, `ACCESOS→ACCESS`, `OTROS→OTHER`, `BAJA→LOW`, `MEDIA→MEDIUM`, `ALTA→HIGH`, `CRITICA→CRITICAL`); IF el ticket tiene técnico o no está `OPEN`, THEN THE SYSTEM SHALL mostrarlo en solo lectura.
+12. WHILE el ticket abierto en `#mt-modal` esté `RESOLVED`, THE SYSTEM SHALL mostrar el botón `CONFIRM_CLOSE`, que envía `POST /api/tickets/{id}/transitions` con `{ action: "CONFIRM_CLOSE" }`.
+13. THE SYSTEM SHALL filtrar en `<sd-user-portal>` cualquier comentario con `visibility = INTERNAL` aunque la API lo devuelva, y SHALL publicar los comentarios del solicitante siempre como `PUBLIC`.
+14. WHILE el ticket abierto en `#ticket-modal` o `#mt-modal` esté `CLOSED`, THE SYSTEM SHALL ocultar el formulario de comentarios.
+15. WHEN `modules/superadmin-dashboard.js` monta `RevenueChart` sobre `#revenue-chart-template`, THE SYSTEM SHALL mostrar 4 KPIs (Abiertos, En Proceso / Asignados, Resueltos / Cerrados, Tasa de Resolución) calculados con `GET /api/dashboard/stats`.
+16. WHEN se dibuja cualquier curva (`RevenueChart`, `<sd-technician-dashboard>`, `<sd-user-dashboard>`), THE SYSTEM SHALL generar un SVG en cliente con 12 puntos `Ene`–`Dic` del año actual contando el `createdAt` real de `GET /api/tickets`, sin datos simulados, con cada punto enfocable (`tabindex="0"`) y un tooltip `data-chart-tooltip` que sigue al puntero y al foco.
+17. THE SYSTEM SHALL ordenar las prioridades con equivalencia ES/EN (`CRITICA`/`CRITICAL` 0, `ALTA`/`HIGH` 1, `MEDIA`/`MEDIUM` 2, `BAJA`/`LOW` 3) sin distinguir mayúsculas.
+18. THE SYSTEM SHALL escapar con `escapeHtml()` todo valor interpolado en `innerHTML` y codificar con `encodeURIComponent()` todo parámetro de ruta (`id`, `username`).
+19. THE SYSTEM SHALL presentar en cada componente que carga datos los estados `loading` ("Cargando..." con `aria-busy="true"`), `empty` (`role="status"`), `error` (`role="alert"` con botón **Reintentar**) y `data`.

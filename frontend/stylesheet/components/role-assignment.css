@@ -1,0 +1,174 @@
+/* <sd-role-assignment>: usuarios | editor de rol y permisos | catálogo */
+:host {
+  display: block;
+}
+
+.ra-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr) minmax(240px, 1fr);
+  gap: var(--sd-space-lg);
+  align-items: start;
+}
+
+.ra-panel {
+  display: grid;
+  gap: var(--sd-space-md);
+  padding: var(--sd-space-lg);
+  background: var(--sd-color-surface-card);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-lg);
+}
+
+.ra-panel__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-md);
+}
+
+/* Lista de usuarios */
+.ra-user-list {
+  display: grid;
+  gap: var(--sd-space-xs);
+  max-height: 60vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ra-user-list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sd-radius-md);
+  color: var(--sd-color-text);
+  font: inherit;
+  font-size: var(--sd-font-size-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--sd-transition-fast), border-color var(--sd-transition-fast);
+}
+
+.ra-user-list button:hover {
+  background: var(--sd-color-surface-elevated);
+}
+
+.ra-user-list button:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+.ra-user-list button[aria-current="true"] {
+  background: var(--sd-color-signal-coral-muted);
+  border-color: var(--sd-color-signal-coral);
+}
+
+.ra-user-list__role {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+}
+
+/* Editor */
+.ra-editor {
+  display: grid;
+  gap: var(--sd-space-md);
+}
+
+.ra-perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sd-space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ra-perm {
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-md);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  cursor: pointer;
+}
+
+.ra-perm input[type="checkbox"] {
+  accent-color: var(--sd-color-signal-coral);
+}
+
+.ra-perm--inherited {
+  color: var(--sd-color-text-subtle);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ra-perm--inherited input[type="checkbox"] {
+  accent-color: var(--sd-color-slate-titanium-500);
+}
+
+/* Catálogo */
+.ra-catalog {
+  display: grid;
+  gap: var(--sd-space-md);
+}
+
+.ra-catalog__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sd-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-catalog__form {
+  display: flex;
+  gap: var(--sd-space-sm);
+}
+
+.ra-catalog__form input {
+  flex: 1;
+  min-width: 0;
+}
+
+dialog.confirm {
+  width: min(440px, 92vw);
+}
+
+@media (max-width: 960px) {
+  .ra-layout {
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  }
+
+  .ra-catalog {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .ra-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ra-user-list {
+    max-height: 240px;
+  }
+
+  .ra-perm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ra-catalog__form {
+    flex-direction: column;
+  }
+}

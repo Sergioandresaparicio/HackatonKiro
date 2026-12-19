@@ -1,0 +1,224 @@
+/* Service Desk — sd-technician-dashboard y sd-user-dashboard (Shadow DOM)
+   El área usa <linearGradient id="chart-area-gradient"> dentro del SVG del componente. */
+
+:host {
+  display: block;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-lg);
+  min-width: 0;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--sd-space-lg);
+  align-items: start;
+}
+
+@media (max-width: 959.98px) {
+  .dashboard__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Curva */
+
+.chart {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  overflow: visible;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--sd-color-data-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-area {
+  fill: url(#chart-area-gradient) rgba(34, 211, 238, 0.16);
+  stroke: none;
+}
+
+.chart-gradient__start {
+  stop-color: var(--sd-color-data-cyan);
+  stop-opacity: 0.35;
+}
+
+.chart-gradient__end {
+  stop-color: var(--sd-color-data-cyan);
+  stop-opacity: 0;
+}
+
+.chart-point {
+  fill: var(--sd-color-surface-canvas);
+  stroke: var(--sd-color-data-cyan);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: fill var(--sd-transition-fast);
+}
+
+.chart-point:hover,
+.chart-point.is-active {
+  fill: var(--sd-color-data-cyan);
+}
+
+.chart-point:focus {
+  outline: none;
+}
+
+.chart-point:focus-visible {
+  fill: var(--sd-color-signal-coral);
+  stroke: var(--sd-color-slate-titanium-100);
+  stroke-width: 3;
+}
+
+.chart-axis {
+  stroke: var(--sd-color-border-strong);
+  stroke-width: 1;
+}
+
+.chart-grid {
+  stroke: var(--sd-color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-label {
+  fill: var(--sd-color-text-muted);
+  font-family: var(--sd-font-mono);
+  font-size: 11px;
+}
+
+[data-chart-tooltip] {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: var(--sd-space-xs) var(--sd-space-sm);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  white-space: nowrap;
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border-strong);
+  border-radius: var(--sd-radius-sm);
+  box-shadow: var(--sd-elevation-float);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-100% - 8px));
+  transition: opacity var(--sd-transition-fast);
+}
+
+[data-chart-tooltip].is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Cola por prioridad */
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  background: var(--sd-color-surface-navy-deep);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-md);
+  font-size: var(--sd-font-size-sm);
+}
+
+.queue__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.queue__count {
+  font-family: var(--sd-font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.priority-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sd-color-slate-titanium-500);
+}
+
+.priority-dot--critica { background: var(--sd-color-signal-coral); box-shadow: 0 0 0 3px var(--sd-color-signal-coral-muted); }
+.priority-dot--alta { background: var(--sd-color-data-amber); }
+.priority-dot--media { background: var(--sd-color-data-cyan); }
+.priority-dot--baja { background: var(--sd-color-data-emerald); }
+
+/* Solicitudes recientes */
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) 0;
+  border-bottom: 1px solid var(--sd-color-border);
+}
+
+.recent > li:last-child {
+  border-bottom: 0;
+}
+
+.recent__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--sd-font-size-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.recent__meta {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-point,
+  [data-chart-tooltip] {
+    transition: none;
+  }
+}
