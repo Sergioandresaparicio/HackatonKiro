@@ -73,10 +73,10 @@
     _Requirements: REQ-04, REQ-09_
   - [x] 7.3 `services/access.service.js` y `utils/access-diff.js`: `diffAccess()` y `applyAccessChanges()` en orden `assignRole` → `assignPermission` → `removePermission`
     _Requirements: REQ-04, REQ-09_
-    _Pendiente: `assignRole` no se ejercitó en vivo en el script E2E de Hito 5_
+    _Verificado en vivo (PostgreSQL): `assignRole` → `TECHNICIAN`, `assignPermission`/`removePermission` de `REPORT_READ` con los servicios reales del frontend_
   - [x] 7.4 `services/role.service.js` (`isProtectedRole`, `listAssignableRoles`, CRUD de catálogo) y `services/permission.service.js` (fallback `403` → `/api/user/permissions` normalizado a `{ name }`)
     _Requirements: REQ-05, REQ-09_
-    _Pendiente: el fallback a `GET /api/user/permissions` no se ejercitó en vivo en el script E2E de Hito 5_
+    _Verificado en vivo: con un rol que solo tiene `PERMISSION_ASSIGN`, `GET /api/permissions` → `403` y `listPermissions()` devuelve 21 permisos `{ name }` desde `GET /api/user/permissions`_
   - [x] 7.5 `services/technician.service.js` (`/api/technicians`, `/available`, `PATCH /{username}`, baja vía `/api/user/delete/{name}`)
     _Requirements: REQ-06, REQ-09_
   - [x] 7.6 Login de `index.html`: payload `@` → `{ email, identifier, password }`, si no `{ username, identifier, password }`; `/api/auth/me`; `sessionStorage`; redirección con `homeForRole()` compartida
@@ -100,10 +100,10 @@
     _Requirements: REQ-06, REQ-09_
   - [ ] 7.15 Integración UI↔API: login de `superadmin` por usuario y por email, registro `201`/`409` y primer ingreso con cambio de clave obligatorio
     _Requirements: REQ-01, REQ-02, REQ-03, REQ-09_
-    _Pendiente: requiere navegador_
+    _Capa de servicios verificada en vivo (Node + backend `dev`): login de `superadmin` por usuario y por correo → `superadmin.html`, registro `201`/`409`, alta con `mustChangePassword: true`. Pendiente: recorrido en navegador del modal obligatorio_
   - [ ] 7.16 Integración UI↔API: alta, edición, reset y baja de usuarios; asignación de rol/permisos y catálogo; edición y baja de técnico con `409`
     _Requirements: REQ-04, REQ-05, REQ-06, REQ-09_
-    _Pendiente: requiere navegador_
+    _Capa de servicios verificada en vivo: alta, edición, reset (`Temporal123!`), rol/permisos, catálogo, perfil técnico `BUSY`, baja de técnico con ticket `409` y sin historial `200`. Pendiente: recorrido en navegador de los modales_
   - [ ] 7.17 Integración UI↔API: `401` con token expirado redirige a `index.html` y el guard de `sidebar-toggle.js` bloquea páginas de otro rol
     _Requirements: REQ-07, REQ-08_
-    _Pendiente: requiere navegador_
+    _Verificado en vivo con `http-client.js`: `401` limpia `sessionStorage` y llama `location.replace("./index.html")` desde una página protegida. Pendiente: guard de `sidebar-toggle.js` en navegador_
