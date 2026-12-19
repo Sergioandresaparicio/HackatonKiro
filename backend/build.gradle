@@ -63,7 +63,12 @@ tasks.withType(JavaCompile).configureEach {
         '-Xlint:all',
         '-Xlint:-processing',
         '-Xlint:-serial',
-        '-parameters',
+        '-parameters'
+    ])
+}
+
+tasks.named('compileJava', JavaCompile) {
+    options.compilerArgs.addAll([
         '-Amapstruct.defaultComponentModel=spring',
         '-Amapstruct.unmappedTargetPolicy=ERROR'
     ])
@@ -71,6 +76,7 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test') {
     useJUnitPlatform()
+    jvmArgs '-Xshare:off'
     testLogging {
         events 'passed', 'skipped', 'failed'
         exceptionFormat = 'full'
