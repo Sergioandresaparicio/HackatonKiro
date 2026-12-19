@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "%POSTGRES_URL%"
+      ],
+      "env": {
+        "POSTGRES_URL": "${env:POSTGRES_URL}"
+      },
+      "disabled": false,
+      "autoApprove": ["query"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "disabled": false,
+      "autoApprove": ["fetch"]
+    },
+    "context7": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "disabled": false,
+      "autoApprove": ["resolve-library-id", "query-docs"]
+    }
+  }
+}
