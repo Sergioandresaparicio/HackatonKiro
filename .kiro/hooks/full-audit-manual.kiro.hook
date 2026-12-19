@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Service Desk Full Audit",
+  "description": "Ejecuta bajo demanda la auditoría completa de backend, frontend y specs.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Ejecuta la skill servicedesk-full-audit: corre las pruebas de Gradle, valida sintaxis JS con node --check, verifica case-sensitivity de rutas HTML/JS/CSS/Assets y comprueba el estado de .kiro/specs/**/tasks.md."
+  }
+}

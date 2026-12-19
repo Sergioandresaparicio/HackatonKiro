@@ -1,0 +1,39 @@
+# Build outputs
+build/
+out/
+bin/
+target/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+*~
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE temp files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+
+# Kiro configuration MUST be versioned (do not ignore .kiro/)
+!.kiro/
