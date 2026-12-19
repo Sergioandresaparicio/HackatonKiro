@@ -353,6 +353,10 @@ class ServiceDeskApplicationTests {
         Response response = call("GET", "/api/tickets", "eyJhbGciOiJIUzI1NiJ9.invalid.signature", null);
         assertThat(response.status()).isEqualTo(401);
         assertThat(response.body().path("message").asString()).contains("Token");
+
+        // Un error interno (ruta inexistente) con JWT válido conserva su estado real y no se vuelve 401.
+        assertThat(call("GET", "/api/tickets/1/unknown-route", adminToken(), null).status()).isEqualTo(404);
+        assertThat(call("GET", "/api/tickets/1/unknown-route", null, null).status()).isEqualTo(401);
     }
 
     // ------------------------------------------------------------------ CP-17 a CP-22
