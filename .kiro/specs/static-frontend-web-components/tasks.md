@@ -29,7 +29,7 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x] 1.10 Validar el formato de las specs modificadas, revisar `git status`/`git diff --staged` y crear el commit `docs(kiro): extend steering, specs, hooks, and skills for static frontend`
     - _Requirements: 23.8, 23.9, 23.10_
 
-- [ ] 2. Hito 2: assets y sistema visual
+- [x] 2. Hito 2: assets y sistema visual
   - [x] 2.1 Crear `Assets/favicon.svg` y los 14 iconos SVG de `Assets/Icons/` con `currentColor` y `viewBox` uniformes
     - _Requirements: 4.1_
   - [x] 2.2 Crear `Assets/Static/Logo1.svg`, `Logo2.svg` y generar `logo-brand.png` con un script de Node (`zlib`) sin dependencias
@@ -42,40 +42,40 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
     - _Requirements: 4.7, 16.6_
   - [x] 2.6 Crear `stylesheet/layouts/login.css`, `superadmin.css` y `user.css` (Page_Shell, sidebar responsive)
     - _Requirements: 4.7, 4.8_
-  - [-] 2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`
+  - [x] 2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`
     - _Requirements: 3.5, 4.1, 4.7, 23.8, 23.9_
 
 - [ ] 3. Hito 3: capa base JS y servicios
-  - [~] 3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)
+  - [x] 3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8_
-  - [~] 3.2 Crear los 6 módulos `constants/messages*.es.js` con `errors.byStatus` y mapas ES/EN de categoría, prioridad, estado y transición
+  - [x] 3.2 Crear los 6 módulos `constants/messages*.es.js` con `errors.byStatus` y mapas ES/EN de categoría, prioridad, estado y transición
     - _Requirements: 6.6, 8.9_
-  - [~] 3.3 Crear `utils/shadow-styles.js` (`attachStyles`, `escapeHtml`), `utils/access-diff.js` y `utils/user-page.utils.js`
+  - [x] 3.3 Crear `utils/shadow-styles.js` (`attachStyles`, `escapeHtml`), `utils/access-diff.js` y `utils/user-page.utils.js`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 14.2_
-  - [~] 3.4 Crear `validators/new-user.validator.js` y `mappers/user-view.mapper.js`
+  - [x] 3.4 Crear `validators/new-user.validator.js` y `mappers/user-view.mapper.js`
     - _Requirements: 8.1, 8.2, 8.4, 12.1_
-  - [~] 3.5 Crear `user.service.js`, `access.service.js`, `role.service.js` y `permission.service.js` (fallback `403`) con `encodeURIComponent()` en rutas
+  - [x] 3.5 Crear `user.service.js`, `access.service.js`, `role.service.js` y `permission.service.js` (fallback `403`) con `encodeURIComponent()` en rutas
     - _Requirements: 6.9, 9.2, 9.3, 9.4, 9.5, 9.6, 9.10_
-  - [~] 3.6 Crear `ticket.service.js` (filtros con `URLSearchParams`) y `technician.service.js` (merge `/api/user/all` + `/api/technicians`)
+  - [x] 3.6 Crear `ticket.service.js` (filtros con `URLSearchParams`) y `technician.service.js` (merge `/api/user/all` + `/api/technicians`)
     - _Requirements: 6.9, 9.7, 9.8, 9.9, 9.10_
-  - [~] 3.7 Crear `modules/sidebar-toggle.js` (`homeForRole`, `enforceSessionGuard`, logout, toggle, `#header-change-pwd-btn` con `import()` dinámico), `login-form.js`, `password-toggle.js`, `technician-nav.js` y `superadmin-dashboard.js`
+  - [x] 3.7 Crear `modules/sidebar-toggle.js` (`homeForRole`, `enforceSessionGuard`, logout, toggle, `#header-change-pwd-btn` con `import()` dinámico), `login-form.js`, `password-toggle.js`, `technician-nav.js` y `superadmin-dashboard.js`
     - _Requirements: 7.1, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 10.1, 10.2, 17.1, 17.2_
-  - [ ]* 3.8 Escribir prueba de propiedad para `escapeHtml` en `tests/frontend/escape-html.test.mjs`
+  - [x]* 3.8 Escribir prueba de propiedad para `escapeHtml` en `tests/frontend/escape-html.test.mjs`
     - **Property 1: escapeHtml neutraliza HTML y es reversible**
     - **Validates: Requirements 5.3**
-  - [ ]* 3.9 Escribir prueba de propiedad para `homeForRole` en `tests/frontend/role-router.test.mjs`
+  - [x]* 3.9 Escribir prueba de propiedad para `homeForRole` en `tests/frontend/role-router.test.mjs`
     - **Property 2: clasificación de rol total y estable**
     - **Validates: Requirements 7.1**
-  - [ ]* 3.10 Escribir prueba de propiedad para `diffAccess` en `tests/frontend/access-diff.test.mjs`
+  - [x]* 3.10 Escribir prueba de propiedad para `diffAccess` en `tests/frontend/access-diff.test.mjs`
     - **Property 3: diffAccess aplica exactamente las diferencias**
     - **Validates: Requirements 14.2**
-  - [ ]* 3.11 Escribir prueba de propiedad para los mapas ES/EN en `tests/frontend/ticket-labels.test.mjs`
+  - [x]* 3.11 Escribir prueba de propiedad para los mapas ES/EN en `tests/frontend/ticket-labels.test.mjs`
     - **Property 4: etiquetas ES/EN equivalentes**
     - **Validates: Requirements 8.9, 18.6**
-  - [ ]* 3.12 Escribir prueba de propiedad para `extractMessage` en `tests/frontend/http-client.test.mjs`
+  - [x]* 3.12 Escribir prueba de propiedad para `extractMessage` en `tests/frontend/http-client.test.mjs`
     - **Property 5: mensaje de errores de validación**
     - **Validates: Requirements 6.5**
-  - [~] 3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`
+  - [-] 3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`
     - _Requirements: 23.1, 23.8, 23.9_
 
 - [ ] 4. Hito 4: Web Components y modales `<dialog>`

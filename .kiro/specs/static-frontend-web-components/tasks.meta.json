@@ -1,5 +1,26 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.8 Escribir prueba de propiedad para `escapeHtml` en `tests/frontend/escape-html.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797713650223
+    },
+    "3.11 Escribir prueba de propiedad para los mapas ES/EN en `tests/frontend/ticket-labels.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797713712401
+    },
+    "3.10 Escribir prueba de propiedad para `diffAccess` en `tests/frontend/access-diff.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797713774038
+    },
+    "3.12 Escribir prueba de propiedad para `extractMessage` en `tests/frontend/http-client.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797713788033
+    },
+    "3.9 Escribir prueba de propiedad para `homeForRole` en `tests/frontend/role-router.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797713789415
+    }
+  },
   "executionHistory": {
     "1.1 Añadir a `.kiro/steering/product.md` la sección `## Experiencia Web Estática y Flujos UI` (3 portales, `index.html`, cambio de clave obligatorio/voluntario, estados en español)": [
       {
@@ -283,6 +304,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797713346929
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713384895
       }
     ],
     "3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)": [
@@ -290,6 +316,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598043
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713427883
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713549769
       }
     ],
     "3.2 Crear los 6 módulos `constants/messages*.es.js` con `errors.byStatus` y mapas ES/EN de categoría, prioridad, estado y transición": [
@@ -297,6 +333,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598156
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713414468
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713550769
       }
     ],
     "3.3 Crear `utils/shadow-styles.js` (`attachStyles`, `escapeHtml`), `utils/access-diff.js` y `utils/user-page.utils.js`": [
@@ -304,6 +350,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598292
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713438864
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713552263
       }
     ],
     "3.4 Crear `validators/new-user.validator.js` y `mappers/user-view.mapper.js`": [
@@ -311,6 +367,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598410
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713449734
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713552903
       }
     ],
     "3.5 Crear `user.service.js`, `access.service.js`, `role.service.js` y `permission.service.js` (fallback `403`) con `encodeURIComponent()` en rutas": [
@@ -318,6 +384,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598516
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713577689
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713726697
       }
     ],
     "3.6 Crear `ticket.service.js` (filtros con `URLSearchParams`) y `technician.service.js` (merge `/api/user/all` + `/api/technicians`)": [
@@ -325,6 +401,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598626
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713590749
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713727723
       }
     ],
     "3.7 Crear `modules/sidebar-toggle.js` (`homeForRole`, `enforceSessionGuard`, logout, toggle, `#header-change-pwd-btn` con `import()` dinámico), `login-form.js`, `password-toggle.js`, `technician-nav.js` y `superadmin-dashboard.js`": [
@@ -332,6 +418,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598740
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713610245
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713729722
       }
     ],
     "3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`": [
@@ -339,6 +435,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598857
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713814415
       }
     ],
     "4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)": [
@@ -521,6 +622,73 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712997303
+      }
+    ],
+    "2. Hito 2: assets y sistema visual": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713385034
+      }
+    ],
+    "3.8 Escribir prueba de propiedad para `escapeHtml` en `tests/frontend/escape-html.test.mjs`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713618151
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713731236
+      }
+    ],
+    "3.11 Escribir prueba de propiedad para los mapas ES/EN en `tests/frontend/ticket-labels.test.mjs`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713625877
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713731923
+      }
+    ],
+    "3.9 Escribir prueba de propiedad para `homeForRole` en `tests/frontend/role-router.test.mjs`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713742680
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713802947
+      }
+    ],
+    "3.10 Escribir prueba de propiedad para `diffAccess` en `tests/frontend/access-diff.test.mjs`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713749777
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713803969
+      }
+    ],
+    "3.12 Escribir prueba de propiedad para `extractMessage` en `tests/frontend/http-client.test.mjs`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713755962
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713804695
       }
     ]
   }
