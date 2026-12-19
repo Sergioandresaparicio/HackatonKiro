@@ -1,0 +1,187 @@
+/* <sd-ticket-assign>: tickets | panel de técnicos */
+:host {
+  display: block;
+}
+
+.assign-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  gap: var(--sd-space-lg);
+  align-items: start;
+}
+
+.assign-panel {
+  display: grid;
+  gap: var(--sd-space-md);
+  padding: var(--sd-space-lg);
+  background: var(--sd-color-surface-card);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-lg);
+}
+
+.assign-panel__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-md);
+}
+
+.assign-tickets {
+  display: grid;
+  gap: var(--sd-space-sm);
+  max-height: 65vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.assign-ticket {
+  display: grid;
+  gap: var(--sd-space-xs);
+  width: 100%;
+  padding: var(--sd-space-md);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-md);
+  color: var(--sd-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--sd-transition-fast), background var(--sd-transition-fast);
+}
+
+.assign-ticket:hover {
+  border-color: var(--sd-color-border-strong);
+}
+
+.assign-ticket:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+.assign-ticket[aria-selected="true"] {
+  background: var(--sd-color-signal-coral-muted);
+  border-color: var(--sd-color-signal-coral);
+}
+
+.assign-ticket__id {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-data-cyan);
+}
+
+.assign-ticket__title {
+  font-weight: 600;
+}
+
+.assign-ticket__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-muted);
+}
+
+.assign-label {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  font-weight: 600;
+}
+
+.assign-label--unassigned {
+  color: var(--sd-color-signal-coral);
+}
+
+.assign-label--assigned {
+  color: var(--sd-color-data-cyan);
+}
+
+/* Opciones de técnico (tarjetas radio) */
+.tech-options {
+  display: grid;
+  gap: var(--sd-space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tech-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-md);
+  cursor: pointer;
+  transition: border-color var(--sd-transition-fast);
+}
+
+.tech-option:hover {
+  border-color: var(--sd-color-border-strong);
+}
+
+.tech-option:has(input:checked) {
+  border-color: var(--sd-color-signal-coral);
+  background: var(--sd-color-signal-coral-muted);
+}
+
+.tech-option:has(input:focus-visible) {
+  box-shadow: var(--sd-focus-ring);
+}
+
+.tech-option input[type="radio"] {
+  accent-color: var(--sd-color-signal-coral);
+}
+
+.tech-option__name {
+  font-size: var(--sd-font-size-sm);
+  font-weight: 600;
+}
+
+.tech-option__specialty {
+  display: block;
+  font-size: var(--sd-font-size-xs);
+  font-weight: 400;
+  color: var(--sd-color-text-muted);
+}
+
+.tech-option__load {
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+}
+
+.tech-option--unavailable {
+  opacity: 0.7;
+}
+
+.assign-justification textarea {
+  min-height: 80px;
+}
+
+@media (max-width: 960px) {
+  .assign-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .assign-tickets {
+    max-height: 40vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .assign-panel {
+    padding: var(--sd-space-md);
+  }
+
+  .tech-option {
+    grid-template-columns: auto 1fr;
+  }
+
+  .tech-option__load {
+    grid-column: 2;
+  }
+}
