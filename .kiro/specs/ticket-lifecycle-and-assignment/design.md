@@ -212,20 +212,81 @@ DashboardMetricsResponse { totalTickets, openTickets, assignedTickets, inProgres
 
 ## Frontend design
 
+```mermaid
+flowchart LR
+  Page["Página HTML"] --> WC["Web Component sd-* (Shadow DOM)"]
+  WC --> Svc["Servicio JS (ticket.service.js / technician.service.js)"]
+  Svc --> Http["config/http-client.js (apiRequest, ApiError)"]
+  Http -- "Bearer authToken / JSON" --> Api["API REST :8051"]
+```
+
 - **Shadow DOM:** cada componente `sd-*` llama `attachShadow({ mode: "open" })` y
-  `await attachStyles(this.shadowRoot, "components/<archivo>.css")` antes de pintar; `attachStyles`
-  inyecta `main.css`, `components/shadow-theme.css` y la hoja propia resolviendo rutas con
-  `import.meta.url` y resuelve la `Promise` cuando todas cargan (sin FOUC).
-- **Estados:** `loading` (esqueleto/aviso), `empty` (mensaje), `error` (aviso inline con botón *Reintentar*).
-- **Servicios:** `ticket.service.js` (`listTickets`, `getTicket`, `createTicket`, `updateTicket`,
-  `assignTicket`, `reassignTicket`, `transitionTicket`, `listComments`, `addComment`, `getHistory`,
-  `getDashboardStats`); `technician.service.js` (`listTechnicians`, `listAvailableTechnicians`,
-  `updateTechnicianProfile`, `deleteTechnician`).
-- **Errores:** `http-client.js` lanza `ApiError { status, message, fieldErrors }`; los componentes
+  `await attachStyles(this.shadowRoot, "<archivo>.css")` antes de pintar (contrato abajo).
+- **Servicios:** `ticket.service.js` (`listTickets`, `getTicketById`, `createTicket`, `updateTicket`,
+  `transitionTicket`, `assignTicket`, `reassignTicket`, `getTicketComments`, `addTicketComment`,
+  `getTicketHistory`, `getDashboardStats`); `technician.service.js` (`listTechnicians`,
+  `listAvailableTechnicians`, `updateTechnicianProfile`, `deleteTechnician`). Todas las funciones
+  llaman a `apiRequest()` y codifican los parámetros de ruta con `encodeURIComponent()`.
+- **Errores:** `apiRequest()` lanza `ApiError { status, message, fieldErrors, payload }`; los componentes
   pintan `message` y `fieldErrors` en zonas `role="alert"`. `401` limpia la sesión y redirige a `./index.html`.
-- **Seguridad:** `escapeHtml()` en toda interpolación; `if (!dialog.open) dialog.showModal()`; sin `alert()`.
+
+### Contrato de `attachStyles()`
+
+```js
+const BASE = new URL("../../stylesheet/", import.meta.url);
+export function attachStyles(root, componentCss) {
+  const hrefs = ["main.css", "components/shadow-theme.css", `components/${componentCss}`];
+  return Promise.all(hrefs.map((h) => new Promise((resolve) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = new URL(h, BASE).href;
+    link.addEventListener("load", resolve, { once: true });
+    link.addEventListener("error", resolve, { once: true });
+    root.append(link);
+  }))).then(() => undefined);
+}
+```
+
+- Inyecta `main.css`, `components/shadow-theme.css` y `components/<archivo>.css` dentro de la sombra.
+- La `Promise` se resuelve cuando cada hoja dispara `load` o `error`; el componente pinta después,
+  sin FOUC, y un CSS ausente no bloquea la vista.
+- El argumento es solo el nombre del archivo en `stylesheet/components/` con exact-case,
+  por ejemplo `attachStyles(this.shadowRoot, "ticket-list.css")`.
+### Estados visuales
+
+| Estado | Marcado | Texto (es) |
+|---|---|---|
+| loading | `<div class="state" aria-busy="true">` | "Cargando..." |
+| empty | `<div class="state" role="status">` | mensaje del recurso ("No hay tickets para mostrar.") |
+| error | `<div class="notice notice--error" role="alert">` + `button[data-action="retry"]` | `escapeHtml(err.message)` + "Reintentar" |
+| data | contenido del componente | — |
+
+### Modales de tickets
+
+| Selector | Dueño | Acciones por estado | Comentarios | Historial |
+|---|---|---|---|---|
+| `#ticket-modal` | `sd-assigned-tickets` | `START_PROGRESS` en `ASSIGNED`; `RESOLVE` en `IN_PROGRESS` (en `#lifecycle-actions`) | `PUBLIC` e `INTERNAL`; formulario oculto en `CLOSED` | `"Inicio"` si `previousStatus == null` |
+| `#mt-modal` | `sd-user-portal` | edición inline solo en `OPEN` sin técnico (`PUT /api/tickets/{id}` con alias EN); `CONFIRM_CLOSE` en `RESOLVED` | solo `PUBLIC` (los `INTERNAL` se filtran en cliente); formulario oculto en `CLOSED` | `"Inicio"` si `previousStatus == null` |
+
+Ambos modales abren con `if (!dialog.open) dialog.showModal()`, cierran por backdrop salvo durante
+un envío, bloquean `Escape` mientras hay una petición en curso y muestran errores inline (`role="alert"`).
+
+### Asignación en `sd-ticket-assign`
+
+- Técnicos de `GET /api/technicians/available` ordenados por `activeTicketsCount` ascendente.
+- `OPEN` → `assignTicket(id, technicianUsername)`; `ASSIGNED` → `reassignTicket(id, technicianUsername, justification)`.
+- Si `assignTicket` responde `400`: `getTicketById(id)`; si el ticket ya está `ASSIGNED`, un único
+  reintento con `reassignTicket`; si no, error inline.
+- Prioridades ordenadas con `PRIORITY_ORDER` ES/EN (`CRITICA`/`CRITICAL` 0 … `BAJA`/`LOW` 3).
+
+### Seguridad y gráficas
+
+- **Seguridad:** `escapeHtml()` en toda interpolación; `encodeURIComponent()` en parámetros de ruta;
+  `if (!dialog.open) dialog.showModal()`; sin `alert()`, `confirm()` ni `prompt()`.
 - **Gráficas:** SVG generado en cliente con 12 puntos (`Ene`–`Dic` del año actual) contando
-  `createdAt` reales; tooltip `data-chart-tooltip` que sigue al puntero/foco.
+  `createdAt` reales de `GET /api/tickets`, sin datos simulados; cada punto es enfocable
+  (`tabindex="0"`) y el tooltip `data-chart-tooltip` sigue al puntero/foco. `RevenueChart` se monta
+  sobre `#revenue-chart-template` con 4 KPIs de `GET /api/dashboard/stats`.
 
 ## Testing Strategy
 

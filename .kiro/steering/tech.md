@@ -49,3 +49,39 @@ inclusion: always
 
 - Backend: `.\gradlew.bat clean test` (Windows) o `./gradlew clean test`.
 - Frontend: `node --check` sobre cada `.js` de `frontend/Scripts/` y verificación exact-case de rutas.
+
+## Frontend Estático (Zero-Build Web Components)
+
+### Servidor local
+
+- El frontend es un sitio 100% estático servido por HTTP local en `http://localhost:5500`.
+  Opciones válidas:
+  - `npx serve frontend -l 5500` desde la raíz del repositorio.
+  - `python -m http.server 5500` ejecutado dentro de `frontend/`.
+  - La extensión Live Server del editor, configurada en el puerto `5500`.
+- **Nunca** abrir las páginas con `file://`: rompe CORS (el origen pasa a ser `null`) y la carga
+  de ES Modules.
+
+### Stack estricto
+
+- HTML5 semántico.
+- CSS3 con custom properties `--sd-*` definidas en `stylesheet/tokens.css`.
+- JavaScript ES6+ nativo con `<script type="module">`.
+- Web Components v1 con Shadow DOM abierto (`attachShadow({ mode: "open" })`).
+- Modales con el elemento nativo `<dialog>`.
+- Fetch API para todas las llamadas HTTP.
+- `sessionStorage` para la sesión: `authToken`, `userRole`, `username`, `currentUser`.
+- URL base del backend `http://localhost:8051`, definida en `Scripts/config/api.config.js`.
+
+### Prohibido
+
+- Bundlers o herramientas de build (Vite, Webpack, Rollup u otros).
+- `package.json` y `node_modules/` dentro de `frontend/`.
+- Tailwind, Bootstrap o cualquier framework CSS cargado por CDN.
+- Frameworks SPA (React, Vue, Angular).
+
+### Pruebas opcionales
+
+- Las pruebas basadas en propiedades usan `node:test` (incluido en Node, sin npm) y viven en
+  `tests/frontend/*.test.mjs`, en la raíz del repositorio y fuera de `frontend/`.
+- Se ejecutan con `node --test tests/frontend`.

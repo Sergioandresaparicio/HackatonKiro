@@ -127,10 +127,13 @@ LoginResponseDto     { token, username, mustChangePassword }
 
 ## Frontend design
 
-- `config/http-client.js`: `request(path, { method, body, auth })` adjunta `Bearer`, parsea JSON o
-  texto, construye `ApiError(status, message, fieldErrors)` desde `payload.errors`,
-  `payload.message` o `payload.error`. En `401` limpia `sessionStorage` y redirige a `./index.html`
-  salvo en `/` o `/index.html`.
+- `config/http-client.js`: `apiRequest(path, { method = "GET", body, token, query } = {})` adjunta
+  `Authorization: Bearer` (token explícito o `authToken` de `sessionStorage`), parsea JSON o texto y,
+  si la respuesta no es `2xx`, lanza `ApiError { status, message, fieldErrors, payload }`. El
+  mensaje sale de `extractMessage(payload, status)`: `Object.values(payload.errors).join(" · ")`,
+  `payload.message`, `payload.error` o el texto de `MESSAGES.errors.byStatus`. Red caída →
+  `ApiError(0, "No se pudo conectar con el servidor de Service Desk.")`. En `401` ejecuta
+  `sessionStorage.clear()` y redirige a `./index.html` salvo en `/` o `/index.html`.
 - `modules/sidebar-toggle.js`: guard por página (`ADMIN` en vistas admin, `TECHNICIAN` en
   `technician.html`, resto en vistas de usuario; `/` e `index.html` públicos), toggle responsive del
   sidebar, logout que limpia `sessionStorage`, y botón `#header-change-pwd-btn` en `.app-header__user`
@@ -142,6 +145,84 @@ LoginResponseDto     { token, username, mustChangePassword }
   errores inline por campo y mensajes de éxito no bloqueantes.
 - `services/role.service.js` expone `isProtectedRole("ADMIN")` y `listAssignableRoles()`;
   `permission.service.js` hace fallback `GET /api/permissions` → `GET /api/user/permissions` en `403`.
+
+### Sesión (`sessionStorage`)
+
+| Clave | Valor | Escrita por | Leída por |
+|---|---|---|---|
+| `authToken` | JWT de `/api/auth/login` | `main.js` | `http-client.js`, `sidebar-toggle.js` |
+| `userRole` | `role` de `/api/auth/me` | `main.js` | `enforceSessionGuard()`, componentes |
+| `username` | `username` canónico del login | `main.js` | cabecera, `<sd-change-password-modal>` |
+| `currentUser` | JSON de `UserPermissionsDto` | `main.js` | componentes que muestran permisos |
+
+Se limpia con `sessionStorage.clear()` en logout, en `401` (`http-client.js`) y al cancelar el
+cambio de clave obligatorio. Las claves se exponen como `SESSION_KEYS` en `config/api.config.js`.
+
+### Redirección por rol (`homeForRole`)
+
+`modules/sidebar-toggle.js` exporta la única función `homeForRole(role)`: `ADMIN`/`SUPERADMIN` →
+`superadmin.html`; `TECHNICIAN`/`TECH`/`TECNICO` → `technician.html`; cualquier otro rol (incluidos
+los personalizados) → `user.html`. `main.js` la importa en `getRedirectUrlForRole(role)` y
+`enforceSessionGuard()` la compara con `<body data-portal="admin|technician|user">`.
+
+### Flujo `CustomEvent` en `newuser.html`
+
+```mermaid
+sequenceDiagram
+  participant L as sd-user-list
+  participant P as pages/new-user.js
+  participant F as sd-user-form-modal
+  participant A as Backend API
+  L->>P: CustomEvent "user-add-requested" { bubbles: true, composed: true }
+  P->>F: form.open()
+  F->>A: POST /api/user/add { ..., mustChangePassword: true }
+  A-->>F: 201 UserDto
+  F->>P: CustomEvent "user-created" { detail: UserDto, bubbles: true, composed: true }
+  P->>L: list.reload() + list.notify("Usuario creado")
+```
+
+`composed: true` permite que el evento cruce el límite del Shadow DOM hasta `document`.
+
+### Diferencias de acceso (`utils/access-diff.js` + `access.service.js`)
+
+```text
+diffAccess(original, edited) → { roleChanged, role, addPermissions[], removePermissions[] }
+  original, edited = { role, permissions[] }   (permisos adicionales, sin los heredados del rol)
+  roleChanged       = normalizado(original.role) !== normalizado(edited.role)
+  addPermissions    = edited.permissions − original.permissions
+  removePermissions = original.permissions − edited.permissions   (disjunto de addPermissions)
+```
+
+`applyAccessChanges(username, diff)` ejecuta en serie, deteniéndose en el primer error:
+1. `assignRole` (`POST /api/user/assignRole`) solo si `roleChanged`.
+2. `assignPermission` (`POST /api/user/assignPermission`) por cada elemento de `addPermissions`.
+3. `removePermission` (`DELETE /api/user/{username}/permissions/{permission}`) por cada elemento de `removePermissions`.
+
+El orden evita que un cambio de rol posterior deje permisos adicionales inconsistentes.
+
+### Fallback de permisos (`permission.service.js`)
+
+`listPermissions()` llama a `GET /api/permissions` (`PERMISSION_MANAGE`). Si responde `403`,
+reintenta con `GET /api/user/permissions` (`PERMISSION_ASSIGN`), que devuelve `string[]`, y
+normaliza cada nombre a `{ name }` para que ambas fuentes tengan la forma `PermissionCatalogDto[]`.
+Cualquier otro error se propaga como `ApiError`.
+
+### Modales RBAC
+
+Todos usan `if (!dialog.open) dialog.showModal()`, errores inline con `role="alert"` y cierre por
+fondo con `if (e.target === dialog) dialog.close()` salvo que se indique lo contrario.
+
+| # | Dueño | Selector | Endpoint | Fondo | Escape |
+|---|---|---|---|---|---|
+| 1 | `main.js` (`index.html`) | `#register-dialog` | `POST /api/auth/register` | cierra | bloqueado durante envío |
+| 2 | `<sd-change-password-modal>` | `#change-pwd-dialog` | `POST /api/auth/change-password` | solo si `voluntary` | bloqueado si `voluntary: false` o durante envío |
+| 3 | `<sd-user-form-modal>` | `dialog.modal` | `POST /api/user/add` | cierra | bloqueado durante envío |
+| 4 | `<sd-user-directory>` | `#confirm-dialog` | `DELETE /api/user/delete/{name}` | cierra | bloqueado durante envío |
+| 5 | `<sd-user-directory>` | `#edit-dialog` | `GET /api/user/{username}/permissions`, `PUT /api/user/update` | cierra | bloqueado durante envío |
+| 6 | `<sd-user-directory>` | `#reset-dialog` | `POST /api/user/{username}/reset-password` | cierra | bloqueado durante envío |
+| 7 | `<sd-role-assignment>` | `dialog.confirm` | — (Descartar / Seguir editando) | cierra | cierra y limpia `#pendingUsername` |
+| 8 | `<sd-technician-directory>` | `#confirm-dialog` | `DELETE /api/user/delete/{name}` (`409` inline) | cierra | bloqueado durante envío |
+| 9 | `<sd-technician-directory>` | `#tech-edit-dialog` | `PATCH /api/technicians/{username}` | cierra | bloqueado durante envío |
 
 ## Error Handling
 

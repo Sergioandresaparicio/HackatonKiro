@@ -59,3 +59,39 @@
     _Requirements: REQ-03, REQ-04, REQ-05_
   - [ ] 6.4 CP-22: login con mayúsculas, `401` JSON y permisos granulares en rol personalizado
     _Requirements: REQ-02, REQ-05, REQ-07_
+
+- [ ] 7. Frontend de acceso — subtareas granulares
+  - [ ] 7.1 `config/http-client.js`: `apiRequest(path, { method, body, token, query })`, `ApiError { status, message, fieldErrors, payload }`, `extractMessage()` y `401` → `sessionStorage.clear()` + `./index.html`
+    _Requirements: REQ-07, REQ-08_
+  - [ ] 7.2 `services/user.service.js` (`/api/user/all`, `add`, `update`, `delete/{name}`, `{username}/reset-password`, `{username}/permissions`) con `encodeURIComponent()`
+    _Requirements: REQ-04, REQ-09_
+  - [ ] 7.3 `services/access.service.js` y `utils/access-diff.js`: `diffAccess()` y `applyAccessChanges()` en orden `assignRole` → `assignPermission` → `removePermission`
+    _Requirements: REQ-04, REQ-09_
+  - [ ] 7.4 `services/role.service.js` (`isProtectedRole`, `listAssignableRoles`, CRUD de catálogo) y `services/permission.service.js` (fallback `403` → `/api/user/permissions` normalizado a `{ name }`)
+    _Requirements: REQ-05, REQ-09_
+  - [ ] 7.5 `services/technician.service.js` (`/api/technicians`, `/available`, `PATCH /{username}`, baja vía `/api/user/delete/{name}`)
+    _Requirements: REQ-06, REQ-09_
+  - [ ] 7.6 Login de `index.html`: payload `@` → `{ email, identifier, password }`, si no `{ username, identifier, password }`; `/api/auth/me`; `sessionStorage`; redirección con `homeForRole()` compartida
+    _Requirements: REQ-02, REQ-08, REQ-09_
+  - [ ] 7.7 Modal `#register-dialog`: username 3–50, `EMAIL_PATTERN`, `PASSWORD_PATTERN`, `#reg-confirm-password`; `201` cierra y rellena `#username`; `400`/`409` inline
+    _Requirements: REQ-01, REQ-09_
+  - [ ] 7.8 `<sd-change-password-modal>` y `#change-pwd-dialog`: `promptChangePassword()` → `Promise<boolean>`, modo obligatorio (Escape/fondo bloqueados, cancelar → logout) y voluntario (`#header-change-pwd-btn`)
+    _Requirements: REQ-03, REQ-09_
+  - [ ] 7.9 `<sd-user-list>`: `toUserViews()`, insignias de rol, `<details>` de permisos, `user-add-requested`, `reload()`, `notify()`
+    _Requirements: REQ-04, REQ-09_
+  - [ ] 7.10 `<sd-user-form-modal>` (`dialog.modal`): `open()`/`close()`, roles sin `ADMIN`, oculta permisos heredados, `mustChangePassword: true`, Escape bloqueado al enviar, `user-created`
+    _Requirements: REQ-04, REQ-09_
+  - [ ] 7.11 `pages/new-user.js`: une `user-add-requested` → `form.open()` y `user-created` → `list.reload()` + `list.notify()`
+    _Requirements: REQ-08, REQ-09_
+  - [ ] 7.12 `<sd-user-directory>`: filtro sin `ADMIN`/`TECHNICIAN` y modales `#confirm-dialog` (`404`/`409` inline), `#edit-dialog` (chips `effectivePermissions`) y `#reset-dialog` (`Temporal123!`, muestra `temporaryPassword`)
+    _Requirements: REQ-04, REQ-09_
+  - [ ] 7.13 `<sd-role-assignment>`: rol `ADMIN` protegido, `dialog.confirm` (Descartar / Seguir editando con `autofocus`, Escape limpia `#pendingUsername`) y catálogo en vivo con reversión de casillas en `403`/`409`
+    _Requirements: REQ-05, REQ-09_
+  - [ ] 7.14 `<sd-technician-directory>`: merge `/api/user/all` + `/api/technicians`, estados `AVAILABLE`/`BUSY`/`ON_LEAVE`/`OFFLINE`, `#tech-edit-dialog` (`specialty` máx. 100) y `#confirm-dialog` (`409` inline)
+    _Requirements: REQ-06, REQ-09_
+  - [ ] 7.15 Integración UI↔API: login de `superadmin` por usuario y por email, registro `201`/`409` y primer ingreso con cambio de clave obligatorio
+    _Requirements: REQ-01, REQ-02, REQ-03, REQ-09_
+  - [ ] 7.16 Integración UI↔API: alta, edición, reset y baja de usuarios; asignación de rol/permisos y catálogo; edición y baja de técnico con `409`
+    _Requirements: REQ-04, REQ-05, REQ-06, REQ-09_
+  - [ ] 7.17 Integración UI↔API: `401` con token expirado redirige a `index.html` y el guard de `sidebar-toggle.js` bloquea páginas de otro rol
+    _Requirements: REQ-07, REQ-08_

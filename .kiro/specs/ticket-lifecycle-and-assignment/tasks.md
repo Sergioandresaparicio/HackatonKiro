@@ -59,3 +59,27 @@
     _Requirements: REQ-04, REQ-05, REQ-06_
   - [ ] 6.3 CP-17, CP-21 y CP-22: perfil técnico + disponibles, `activeTicketsCount` 0 → 1 → 0, filtros ES/EN y permisos granulares en rol personalizado
     _Requirements: REQ-02, REQ-03, REQ-04, REQ-06_
+
+- [ ] 7. Frontend de tickets — subtareas granulares
+  - [ ] 7.1 Servicios: `ticket.service.js` (`listTickets`, `getTicketById`, `createTicket`, `updateTicket`, `transitionTicket`, `assignTicket`, `reassignTicket`, `getTicketComments`, `addTicketComment`, `getTicketHistory`, `getDashboardStats`) y `technician.service.js` sobre `apiRequest()`/`ApiError`, con `encodeURIComponent()` en parámetros de ruta
+    _Requirements: REQ-07, REQ-08_
+  - [ ] 7.2 `<sd-ticket-assign>`: tickets `OPEN`/`ASSIGNED` etiquetados, técnicos de `/api/technicians/available` por `activeTicketsCount` ascendente, justificación 1–300 en reasignación y fallback `400` en `assign` → `getTicketById` → un reintento con `reassign`
+    _Requirements: REQ-03, REQ-07, REQ-08_
+  - [ ] 7.3 `<sd-ticket-list>`: tabla del alcance con insignias de estado y etiquetas ES de categoría, prioridad y estado
+    _Requirements: REQ-07, REQ-08_
+  - [ ] 7.4 `<sd-assigned-tickets>`: pestañas, `#search-input`, `setFilter(status)` y modal `#ticket-modal` con `START_PROGRESS`/`RESOLVE` en `#lifecycle-actions`, comentarios `PUBLIC`/`INTERNAL` e historial con `"Inicio"`
+    _Requirements: REQ-04, REQ-05, REQ-06, REQ-08_
+  - [ ] 7.5 `<sd-user-portal mode="create-ticket">`: contadores `N / 150` y `N / 2000`, validación 5–150 / 10–2000 y `fieldErrors` inline
+    _Requirements: REQ-01, REQ-08_
+  - [ ] 7.6 `<sd-user-portal mode="my-tickets">`: pestañas, `#mt-search`, modal `#mt-modal` con edición inline solo en `OPEN` sin técnico (mapeo `REDES→NETWORK`, `BAJA→LOW`, ...), `CONFIRM_CLOSE` en `RESOLVED` y filtrado de comentarios `INTERNAL`
+    _Requirements: REQ-02, REQ-04, REQ-05, REQ-08_
+  - [ ] 7.7 Ocultar el formulario de comentarios en `#ticket-modal` y `#mt-modal` cuando el ticket está `CLOSED`
+    _Requirements: REQ-05, REQ-08_
+  - [ ] 7.8 `RevenueChart` sobre `#revenue-chart-template` con 4 KPIs, `<sd-technician-dashboard>` ("Rendimiento Técnico" + cola por prioridad ES/EN) y `<sd-user-dashboard>` ("Flujo de Mis Solicitudes"); curvas SVG `Ene`–`Dic` del año actual con datos reales y tooltip `data-chart-tooltip`
+    _Requirements: REQ-06, REQ-08_
+  - [ ] 7.9 Estados `loading`/`empty`/`error` con **Reintentar**/`data` en cada componente y diálogos con `if (!dialog.open) dialog.showModal()`, errores inline sin `alert()`
+    _Requirements: REQ-07, REQ-08_
+  - [ ] 7.10 Sanitización XSS: `escapeHtml()` en toda interpolación de `innerHTML`, verificada con búsqueda de `innerHTML` con `${` sin `escapeHtml`
+    _Requirements: REQ-07, REQ-08_
+  - [ ] 7.11 Verificación: `node --check` sobre cada `frontend/Scripts/**/*.js` y validación exact-case de rutas en `<script>`, `<link>`, `import` y `attachStyles()`
+    _Requirements: REQ-07, REQ-08_

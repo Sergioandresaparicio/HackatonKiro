@@ -1,13 +1,13 @@
 {
   "enabled": true,
   "name": "Service Desk Spec & Tasks Sync",
-  "description": "Verifica que tasks.md y los contratos API-UI estén sincronizados al finalizar cambios.",
-  "version": "1",
+  "description": "Verifica al finalizar cambios que tasks.md y la matriz de 34 endpoints API-UI estén sincronizados con el frontend y las specs.",
+  "version": "2",
   "when": {
     "type": "agentStop"
   },
   "then": {
     "type": "askAgent",
-    "prompt": "Antes de cerrar la tarea, verifica que .kiro/specs/**/tasks.md tenga marcadas con [x] únicamente las tareas implementadas y verificadas, y que todos los endpoints modificados estén consumidos correctamente en frontend."
+    "prompt": "Antes de cerrar la tarea, verifica y reporta solo resultados reales: (1) que cada .kiro/specs/**/tasks.md tenga marcadas con [x] únicamente las tareas implementadas y verificadas (pruebas o comprobaciones ejecutadas), sin marcar trabajo pendiente o no validado; (2) que la matriz de 34 endpoints lógicos del backend (Auth 4, User 10, Catalog 6, Tickets 4, Assignment 2, Lifecycle 1, Comments 2, History 1, Technicians 3, Dashboard 1) esté consumida en frontend/Scripts, concretamente en services/*.service.js, main.js y components/change-password-modal.js, con método HTTP, ruta y cuerpo coherentes con los controladores de backend/src y con las specs de .kiro/specs; (3) que cualquier endpoint añadido o modificado en esta sesión tenga su consumo en frontend y su reflejo en la spec correspondiente. Enumera las discrepancias encontradas y corrígelas o márcalas como pendientes."
   }
 }

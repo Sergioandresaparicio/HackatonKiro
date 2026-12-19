@@ -1,0 +1,450 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Añadir a `.kiro/steering/product.md` la sección `## Experiencia Web Estática y Flujos UI` (3 portales, `index.html`, cambio de clave obligatorio/voluntario, estados en español)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712595597
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712617982
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712750967
+      }
+    ],
+    "1.2 Añadir a `.kiro/steering/tech.md` la sección `## Frontend Estático (Zero-Build Web Components)` (puerto 5500, prohibición de `file://`, stack y prohibiciones)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596054
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712624513
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712752473
+      }
+    ],
+    "1.3 Añadir a `.kiro/steering/structure.md` la sección `## Estructura Detallada del Frontend Estático` (árbol 12/18/23/42, exact-case, `sd-`/`--sd-*`) y corregir las referencias a `escape-html.js` y `password.validator.js`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596285
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712636511
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712753436
+      }
+    ],
+    "1.4 Añadir a `.kiro/steering/security-and-api-rules.md` la sección `## Reglas de Seguridad, Modales y Validación Frontend` (XSS, `encodeURIComponent`, login, Role_Router, 401, logout, modales, patrones, ES/EN)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596390
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712648644
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712754985
+      }
+    ],
+    "1.5 Ampliar `requirements.md`, `design.md` y `tasks.md` de `ticket-lifecycle-and-assignment` con criterios EARS de UI, `flowchart LR`, contrato de `attachStyles()`, tabla de estados/modales y subtareas trazadas a `REQ-*`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596499
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712660530
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712756459
+      }
+    ],
+    "1.6 Ampliar `requirements.md`, `design.md` y `tasks.md` de `user-rbac-and-catalog` con criterios EARS de login, modales y componentes de administración, flujo `CustomEvent`, `access-diff.js`, fallback 403 y `sessionStorage`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596634
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712773329
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712909404
+      }
+    ],
+    "1.7 Actualizar `frontend-syntax-and-case-check.kiro.hook` (añadir `frontend/**/*.css` y las comprobaciones de modales/XSS), `spec-tasks-sync.kiro.hook` (matriz de 34 endpoints) y `full-audit-manual.kiro.hook` (modales y servido estático)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596739
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712782764
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712911373
+      }
+    ],
+    "1.8 Ampliar las skills `webcomponent-shadow-ui`, `servicedesk-endpoint-contract` y `servicedesk-full-audit` conservando el frontmatter YAML": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596850
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712793799
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712912864
+      }
+    ],
+    "1.9 Verificar `.kiro/settings/mcp.json` y consultar `http://localhost:8051/v3/api-docs` con el MCP `fetch`; si no responde, contrastar con los controladores y DTOs de `backend/src` y registrar que el contraste en vivo no se ejecutó": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712596956
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712802085
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712913731
+      }
+    ],
+    "1.10 Validar el formato de las specs modificadas, revisar `git status`/`git diff --staged` y crear el commit `docs(kiro): extend steering, specs, hooks, and skills for static frontend`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597074
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712923139
+      }
+    ],
+    "2.1 Crear `Assets/favicon.svg` y los 14 iconos SVG de `Assets/Icons/` con `currentColor` y `viewBox` uniformes": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597182
+      }
+    ],
+    "2.2 Crear `Assets/Static/Logo1.svg`, `Logo2.svg` y generar `logo-brand.png` con un script de Node (`zlib`) sin dependencias": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597289
+      }
+    ],
+    "2.3 Crear `stylesheet/tokens.css` (superficies, señales, neutros, datos, tipografías, espaciado 8px, radios, elevación, dimensiones de login), `base.css` y `main.css` con el orden exacto de `@import`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597437
+      }
+    ],
+    "2.4 Crear las hojas compartidas `card`, `field`, `button`, `app-header`, `revenue-chart`, `role-dashboard` y `shadow-theme` en `stylesheet/components/`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597579
+      }
+    ],
+    "2.5 Crear las 10 hojas por componente (`assigned-tickets`, `change-password-modal`, `role-assignment`, `technician-directory`, `ticket-assign`, `ticket-list`, `user-directory`, `user-form-modal`, `user-list`, `user-portal`) con insignias de estado y estilos de `<dialog>`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597708
+      }
+    ],
+    "2.6 Crear `stylesheet/layouts/login.css`, `superadmin.css` y `user.css` (Page_Shell, sidebar responsive)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597814
+      }
+    ],
+    "2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712597923
+      }
+    ],
+    "3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598043
+      }
+    ],
+    "3.2 Crear los 6 módulos `constants/messages*.es.js` con `errors.byStatus` y mapas ES/EN de categoría, prioridad, estado y transición": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598156
+      }
+    ],
+    "3.3 Crear `utils/shadow-styles.js` (`attachStyles`, `escapeHtml`), `utils/access-diff.js` y `utils/user-page.utils.js`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598292
+      }
+    ],
+    "3.4 Crear `validators/new-user.validator.js` y `mappers/user-view.mapper.js`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598410
+      }
+    ],
+    "3.5 Crear `user.service.js`, `access.service.js`, `role.service.js` y `permission.service.js` (fallback `403`) con `encodeURIComponent()` en rutas": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598516
+      }
+    ],
+    "3.6 Crear `ticket.service.js` (filtros con `URLSearchParams`) y `technician.service.js` (merge `/api/user/all` + `/api/technicians`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598626
+      }
+    ],
+    "3.7 Crear `modules/sidebar-toggle.js` (`homeForRole`, `enforceSessionGuard`, logout, toggle, `#header-change-pwd-btn` con `import()` dinámico), `login-form.js`, `password-toggle.js`, `technician-nav.js` y `superadmin-dashboard.js`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598740
+      }
+    ],
+    "3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598857
+      }
+    ],
+    "4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712598965
+      }
+    ],
+    "4.2 Implementar `<sd-user-list>` (`reload`, `notify`, `user-add-requested`) y `<sd-user-form-modal>` con `dialog.modal` (roles sin `ADMIN`, ocultar permisos heredados, `user-created`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599114
+      }
+    ],
+    "4.3 Implementar `<sd-user-directory>` con `#confirm-dialog`, `#edit-dialog` (chips de `effectivePermissions`) y `#reset-dialog` (`temporaryPassword`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599256
+      }
+    ],
+    "4.4 Implementar `<sd-role-assignment>` con `diffAccess`/`applyAccessChanges`, protección de `ADMIN`, `dialog.confirm` y panel CRUD de catálogo con reversión en `403`/`409`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599390
+      }
+    ],
+    "4.5 Implementar `<sd-technician-directory>` con `#tech-edit-dialog` (`maxlength=\"100\"`) y `#confirm-dialog` (`409` inline)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599507
+      }
+    ],
+    "4.6 Implementar `<sd-ticket-assign>` (etiquetas, orden por carga, assign/reassign con reintento único) y `<sd-ticket-list>` (tabla e insignias)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599622
+      }
+    ],
+    "4.7 Implementar `<sd-technician-dashboard>` (KPIs, curva anual, cola por prioridad ES/EN) y `<sd-assigned-tickets>` (pestañas, `#search-input`, `#ticket-modal`, `START_PROGRESS`/`RESOLVE`, comentarios, historial \"Inicio\", `setFilter`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599785
+      }
+    ],
+    "4.8 Implementar `<sd-user-dashboard>` y `<sd-user-portal>` (`mode`, contadores, éxito, pestañas, `#mt-search`, `#mt-modal` con edición en `OPEN`, `CONFIRM_CLOSE`, filtro `INTERNAL`, `409` inline, formulario oculto en `CLOSED`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599890
+      }
+    ],
+    "4.9 Implementar `RevenueChart` (template, 4 KPIs, 12 meses reales del año actual, tooltip por puntero y foco, estado `empty`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712599999
+      }
+    ],
+    "4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600114
+      }
+    ],
+    "5.1 Crear `index.html` (login, `#register-dialog`, `<sd-change-password-modal>`, Logo1/Logo2) y `Scripts/main.js` (payload `@`, `/api/auth/me`, sesión, primer ingreso, `getRedirectUrlForRole` sobre `homeForRole`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600226
+      }
+    ],
+    "5.2 Crear las 7 páginas del Admin_Portal con Page_Shell y `data-portal=\"admin\"`, incluida `superadmin.html` con `#revenue-chart-template`, y `pages/new-user.js` (orquestación de eventos)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600331
+      }
+    ],
+    "5.3 Crear `technician.html` con las 4 secciones por hash y `data-portal=\"technician\"`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600468
+      }
+    ],
+    "5.4 Crear `user.html`, `create-ticket.html`, `my-tickets.html` con `data-portal=\"user\"` y `pages/user-overview.js`, `pages/create-ticket.js`, `pages/my-tickets.js`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600572
+      }
+    ],
+    "5.5 Prueba de integración UI↔API con backend `dev` y `npx serve frontend -l 5500`: sin 404, login/registro, primer ingreso, guard por rol, logout, CRUD de usuarios, catálogo, técnicos, asignación y ciclo `OPEN → CLOSED`; reportar como \"no ejecutada\" lo que no pueda correrse": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600681
+      }
+    ],
+    "5.6 Verificar exact-case de las 12 páginas, `node --check` y crear el commit `feat(frontend-pages): build static html views and page entrypoints`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600789
+      }
+    ],
+    "6.1 Actualizar `README.md` con las 3 opciones de servido en el puerto 5500, la advertencia `file://`, la tabla de 12 páginas y roles, la tabla de 11 modales y el resumen de Kiro Powers": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712600899
+      }
+    ],
+    "6.2 Revisar staging y crear el commit `docs(readme): document static frontend serving and kiro powers`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601008
+      }
+    ],
+    "7.1 Ejecutar `node --check` sobre todo `frontend/Scripts/**/*.js`, `node --test tests/frontend` si existe, y contar el inventario (12 HTML, 18 assets, 23 CSS, 42 JS, sin `package.json` ni `node_modules/`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601138
+      }
+    ],
+    "7.2 Ejecutar la verificación exact-case de `src`, `href`, `import`, `@import` y `attachStyles()` con un script de Node de un solo uso": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601258
+      }
+    ],
+    "7.3 Auditar seguridad y modales: 0 `alert(`/`confirm(`/`prompt(`, 0 `innerHTML` sin `escapeHtml`, 0 `showModal()` sin `!x.open`, 11/11 modales con `aria-labelledby`, y `main.js`/`sidebar-toggle.js` usando el mismo `homeForRole`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601417
+      }
+    ],
+    "7.4 Confirmar los 34 endpoints en `frontend/Scripts/` y contrastar con `/v3/api-docs` vía MCP `fetch` si el backend está en ejecución": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601523
+      }
+    ],
+    "7.5 Auditar la marca (0 nombres o prefijos ajenos a Service Desk en `frontend/`, `README.md`, `.kiro/`)": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601630
+      }
+    ],
+    "7.6 Ejecutar `./gradlew clean test` y sincronizar `.kiro/specs/**/tasks.md`, steering, hooks y skills, marcando `[x]` solo lo implementado y verificado": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601739
+      }
+    ],
+    "7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712601850
+      }
+    ]
+  }
+}
