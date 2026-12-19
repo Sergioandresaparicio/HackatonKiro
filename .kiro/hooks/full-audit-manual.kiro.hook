@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Service Desk Full Audit",
+  "description": "Ejecuta bajo demanda la auditoría completa de backend, frontend estático, modales, endpoints y specs con la skill servicedesk-full-audit.",
+  "version": "2",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Ejecuta la skill servicedesk-full-audit y reporta únicamente resultados reales de comandos y revisiones ejecutadas: (1) pruebas del backend con Gradle (.\\gradlew.bat clean test o ./gradlew clean test) sin fallos ni warnings; (2) node --check sobre cada .js de frontend/Scripts/; (3) verificación exact-case de <script src>, <link href>, <img src>, imports relativos, @import de CSS y argumentos de attachStyles() frente a ./Scripts/, ./Assets/Icons/, ./Assets/Static/, ./Assets/favicon.svg y ./stylesheet/; (4) auditoría de los 11 modales <dialog>: apertura con if (!dialog.open) dialog.showModal(), cierre por clic en el fondo, Escape bloqueado durante envíos y en el cambio de clave obligatorio, errores inline con role=\"alert\" y ningún alert(/confirm(/prompt(; (5) las 12 páginas HTML y los 12 Web Components sd-* más RevenueChart presentes y cargados correctamente, con estados loading/empty/error/data; (6) cobertura de los 34 endpoints lógicos en frontend/Scripts (services/*.service.js, main.js, change-password-modal.js); (7) prevención de XSS: escapeHtml() en toda interpolación dentro de innerHTML y encodeURIComponent() en parámetros de ruta; (8) consistencia del enrutado por rol con una única homeForRole() en Scripts/modules/sidebar-toggle.js usada por main.js; (9) higiene de marca Service Desk (nombre, prefijo sd-, tokens --sd-*, sin restos de marcas ajenas); (10) servido estático por HTTP en el puerto 5500 (nunca file://) y ausencia de package.json y node_modules/ dentro de frontend/; (11) sincronización de .kiro/specs/**/tasks.md con lo realmente implementado y verificado. Si el backend en http://localhost:8051 o algún servidor MCP no está disponible, indícalo explícitamente y señala qué comprobaciones no se ejecutaron en vivo."
+  }
+}

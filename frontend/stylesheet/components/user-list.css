@@ -1,0 +1,163 @@
+/* <sd-user-list>: tarjetas de usuarios con rol y permisos */
+:host {
+  display: block;
+  position: relative;
+}
+
+.ul-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sd-space-md);
+  margin-bottom: var(--sd-space-lg);
+}
+
+.ul-header__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-xl);
+}
+
+.ul-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sd-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-card {
+  display: grid;
+  align-content: start;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-lg);
+  background: var(--sd-color-surface-card);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-lg);
+}
+
+.ul-card__name {
+  margin: 0;
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-md);
+}
+
+.ul-card__email {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+  text-overflow: ellipsis;
+}
+
+/* Insignias de rol */
+.role-badge {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  padding: 2px var(--sd-space-sm);
+  border: 1px solid currentColor;
+  border-radius: var(--sd-radius-pill);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  font-weight: 600;
+}
+
+.role-badge--admin {
+  color: var(--sd-color-signal-coral);
+}
+
+.role-badge--technician {
+  color: var(--sd-color-data-cyan);
+}
+
+.role-badge--user {
+  color: var(--sd-color-data-violet);
+}
+
+.role-badge--custom {
+  color: var(--sd-color-data-pink);
+}
+
+/* Permisos plegables */
+.ul-card details {
+  border-top: 1px solid var(--sd-color-border);
+  padding-top: var(--sd-space-sm);
+}
+
+.ul-card summary {
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ul-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.ul-card summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: var(--sd-space-xs);
+  transition: transform var(--sd-transition-fast);
+}
+
+.ul-card details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.ul-card summary:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+  border-radius: var(--sd-radius-sm);
+}
+
+.ul-perms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sd-space-xs);
+  margin: var(--sd-space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Aviso flotante dentro del host */
+.ul-toast {
+  position: fixed;
+  right: var(--sd-space-lg);
+  bottom: var(--sd-space-lg);
+  z-index: 10;
+  max-width: min(360px, 90vw);
+  box-shadow: var(--sd-elevation-float);
+}
+
+.ul-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .ul-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ul-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ul-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ul-toast {
+    right: var(--sd-space-md);
+    left: var(--sd-space-md);
+    bottom: var(--sd-space-md);
+    max-width: none;
+  }
+}

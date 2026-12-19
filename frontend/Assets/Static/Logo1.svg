@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48" role="img" aria-labelledby="logo1-title">
+  <title id="logo1-title">Service Desk</title>
+  <defs>
+    <linearGradient id="logo1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c326d"/>
+      <stop offset="1" stop-color="#010e24"/>
+    </linearGradient>
+    <linearGradient id="logo1-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6b79"/>
+      <stop offset="1" stop-color="#e75c69"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="url(#logo1-bg)" stroke="#062654" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="11" fill="none" stroke="url(#logo1-ring)" stroke-width="3.5"/>
+  <path d="M18.5 24.5l4 4 7.5-8.5" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="12" r="2.5" fill="#22d3ee"/>
+  <text x="52" y="22" font-family="Hanken Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#f1f5f9">SERVICE</text>
+  <text x="52" y="38" font-family="Hanken Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#e75c69">DESK</text>
+</svg>

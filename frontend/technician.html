@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Desk · Portal técnico</title>
+  <link rel="icon" type="image/svg+xml" href="./Assets/favicon.svg">
+  <link rel="stylesheet" href="./stylesheet/main.css">
+  <script type="module" src="./Scripts/modules/sidebar-toggle.js"></script>
+  <script type="module" src="./Scripts/components/technician-dashboard.js"></script>
+  <script type="module" src="./Scripts/components/assigned-tickets.js"></script>
+  <script type="module" src="./Scripts/components/ticket-list.js"></script>
+  <script type="module" src="./Scripts/modules/technician-nav.js"></script>
+</head>
+<body data-portal="technician">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="superadmin-layout" data-shell>
+    <aside id="sidebar" class="sidebar" data-sidebar aria-label="Navegación principal">
+      <div class="superadmin-brand">
+        <img class="superadmin-brand__logo" src="./Assets/favicon.svg" alt="" width="32" height="32">
+        <span class="superadmin-brand__name">SERVICE DESK</span>
+      </div>
+
+      <nav class="superadmin-nav" aria-label="Portal técnico">
+        <a class="superadmin-nav-link" href="#overview" data-view-link>
+          <img class="superadmin-nav-link__icon" src="./Assets/Icons/dashboard.svg" alt="" width="20" height="20">
+          <span>Resumen</span>
+        </a>
+        <a class="superadmin-nav-link" href="#assigned-tickets" data-view-link>
+          <img class="superadmin-nav-link__icon" src="./Assets/Icons/assign.svg" alt="" width="20" height="20">
+          <span>Tickets asignados</span>
+        </a>
+        <a class="superadmin-nav-link" href="#resolved-tickets" data-view-link>
+          <img class="superadmin-nav-link__icon" src="./Assets/Icons/calendar.svg" alt="" width="20" height="20">
+          <span>Tickets resueltos</span>
+        </a>
+        <a class="superadmin-nav-link" href="#general-queue" data-view-link>
+          <img class="superadmin-nav-link__icon" src="./Assets/Icons/search.svg" alt="" width="20" height="20">
+          <span>Cola general</span>
+        </a>
+        <a id="nav-logout" class="superadmin-nav-link superadmin-nav-link--danger" href="./index.html">
+          <img class="superadmin-nav-link__icon" src="./Assets/Icons/logout.svg" alt="" width="20" height="20">
+          <span>Cerrar sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="sidebar-backdrop" data-sidebar-backdrop hidden></div>
+
+    <div class="app-shell__main">
+      <header class="app-header">
+        <button type="button" class="app-header__toggle btn btn--icon btn--ghost" data-sidebar-toggle
+                aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+          <img src="./Assets/Icons/menu.svg" alt="" width="20" height="20">
+        </button>
+        <nav class="app-header__crumbs" aria-label="Migas de pan">
+          <ol>
+            <li>Portal técnico</li>
+            <li aria-current="page" data-view-title>Resumen</li>
+          </ol>
+        </nav>
+        <div class="app-header__user">
+          <span id="header-role" class="app-header__role"></span>
+          <span id="header-avatar" class="app-header__avatar" aria-hidden="true"></span>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <h1 id="view-title" class="page-title" data-view-title>Resumen</h1>
+        <section id="view-overview" class="tech-view" aria-labelledby="view-title">
+          <sd-technician-dashboard></sd-technician-dashboard>
+        </section>
+
+        <section id="view-tickets" class="tech-view" aria-labelledby="view-title" hidden>
+          <sd-assigned-tickets></sd-assigned-tickets>
+        </section>
+
+        <section id="view-queue" class="tech-view" aria-labelledby="view-title" hidden>
+          <p class="page-subtitle">Tickets de tu alcance</p>
+          <sd-ticket-list heading="Cola general" scope="queue"></sd-ticket-list>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

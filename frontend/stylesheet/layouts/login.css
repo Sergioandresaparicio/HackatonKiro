@@ -1,0 +1,268 @@
+/* Service Desk — index.html: login, registro público (#register-dialog) y piezas light DOM */
+
+/* Página de login */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sd-space-xl);
+  width: 100%;
+  max-width: var(--sd-login-page-max);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--sd-space-xl) var(--sd-space-md);
+}
+
+/* Marca */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sd-space-md);
+  width: 100%;
+  max-width: var(--sd-login-brand-max);
+  text-align: center;
+}
+.login-brand__logo {
+  height: auto;
+}
+.login-brand__logo--mobile {
+  width: 72px;
+}
+.login-brand__logo--desktop {
+  display: none;
+  width: 100%;
+  max-width: var(--sd-login-brand-max);
+}
+.login-brand__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-xl);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.login-brand__tagline {
+  margin: 0;
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+}
+
+/* Tarjeta del formulario */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-lg);
+  width: 100%;
+  max-width: var(--sd-login-card-width);
+  padding: var(--sd-space-xl) var(--sd-space-lg);
+  background: var(--sd-color-surface-card);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-xl);
+  box-shadow: var(--sd-elevation-float);
+}
+.login-card__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-xl);
+  font-weight: 800;
+}
+.login-card__subtitle {
+  margin: var(--sd-space-xs) 0 0;
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-md);
+}
+#login-form .btn {
+  width: 100%;
+  margin-top: var(--sd-space-sm);
+}
+
+/* Error inline del login (role="alert") */
+.login-error {
+  margin: 0;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-slate-titanium-100);
+  background: var(--sd-color-signal-coral-muted);
+  border: 1px solid var(--sd-color-danger);
+  border-left-width: 4px;
+  border-radius: var(--sd-radius-md);
+}
+.login-error:empty {
+  display: none;
+}
+
+/* Campo de contraseña con botón mostrar/ocultar */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-field .field__input {
+  padding-right: 48px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--sd-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.password-toggle:hover {
+  background: var(--sd-color-surface-elevated);
+}
+.password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+.password-toggle img {
+  width: 20px;
+  height: 20px;
+  filter: invert(1) brightness(0.85);
+  opacity: 0.8;
+}
+.password-toggle[aria-pressed="true"] img {
+  opacity: 1;
+}
+
+/* Pie con enlace de registro */
+.login-footer {
+  margin: 0;
+  font-size: var(--sd-font-size-sm);
+  text-align: center;
+  color: var(--sd-color-text-muted);
+}
+.login-footer a,
+.login-footer button {
+  padding: 0;
+  font-weight: 600;
+  color: var(--sd-color-data-cyan);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.login-footer a:hover,
+.login-footer button:hover {
+  color: var(--sd-color-signal-coral-glow);
+  text-decoration: underline;
+}
+
+/* Avisos inline en light DOM */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sd-space-sm);
+  margin: 0;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-navy-deep);
+  border: 1px solid var(--sd-color-border-strong);
+  border-left-width: 4px;
+  border-radius: var(--sd-radius-md);
+}
+.notice:empty {
+  display: none;
+}
+.notice--error {
+  color: var(--sd-color-slate-titanium-100);
+  background: var(--sd-color-signal-coral-muted);
+  border-color: var(--sd-color-danger);
+}
+.notice--success {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: var(--sd-color-success);
+}
+.notice--info {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: var(--sd-color-info);
+}
+
+/* Diálogos nativos en light DOM (#register-dialog) */
+dialog.sd-dialog {
+  width: 100%;
+  max-width: min(640px, 92vw);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-card);
+  border: 1px solid var(--sd-color-border-strong);
+  border-radius: var(--sd-radius-lg);
+  box-shadow: var(--sd-elevation-float);
+}
+#register-dialog {
+  max-width: min(520px, 92vw);
+}
+.sd-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-md) var(--sd-space-lg);
+  border-bottom: 1px solid var(--sd-color-border);
+}
+.sd-dialog__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-lg);
+  font-weight: 700;
+}
+.sd-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-md);
+  padding: var(--sd-space-lg);
+}
+.sd-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sd-space-sm);
+  padding: var(--sd-space-md) var(--sd-space-lg);
+  border-top: 1px solid var(--sd-color-border);
+  background: var(--sd-color-surface-navy-deep);
+}
+
+/* Escritorio: dos columnas, logo desktop */
+@media (min-width: 960px) {
+  .login-page {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--sd-space-2xl);
+    padding: var(--sd-space-2xl) var(--sd-space-xl);
+  }
+  .login-brand {
+    flex: 1 1 var(--sd-login-brand-max);
+    align-items: flex-start;
+    text-align: left;
+  }
+  .login-brand__logo--mobile {
+    display: none;
+  }
+  .login-brand__logo--desktop {
+    display: block;
+  }
+  .login-card {
+    flex: 0 0 var(--sd-login-card-width);
+    width: var(--sd-login-card-width);
+    padding: var(--sd-space-2xl) var(--sd-space-xl);
+  }
+}

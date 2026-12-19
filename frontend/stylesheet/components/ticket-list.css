@@ -1,0 +1,105 @@
+/* <sd-ticket-list>: tabla ID | Solicitante | Asunto / Categoría | Técnico | Estado */
+:host {
+  display: block;
+}
+
+.ticket-table {
+  width: 100%;
+}
+
+.ticket-table th,
+.ticket-table td {
+  vertical-align: middle;
+}
+
+.ticket-table .col-id,
+.ticket-table td:first-child {
+  width: 1%;
+  white-space: nowrap;
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-data-cyan);
+}
+
+.ticket-table .col-status {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.ticket-subject {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ticket-subject__title {
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--sd-color-text);
+  text-overflow: ellipsis;
+}
+
+.ticket-subject__category,
+.ticket-subject small {
+  font-size: var(--sd-font-size-xs);
+  color: var(--sd-color-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ticket-unassigned {
+  color: var(--sd-color-text-subtle);
+  font-style: italic;
+}
+
+/* Alias de insignias de estado (fallback de .badge--*) */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--sd-space-sm);
+  border: 1px solid currentColor;
+  border-radius: var(--sd-radius-pill);
+  font-size: var(--sd-font-size-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.status-badge--open {
+  color: var(--sd-color-signal-coral);
+  background: var(--sd-color-signal-coral-muted);
+}
+
+.status-badge--assigned {
+  color: var(--sd-color-data-cyan);
+}
+
+.status-badge--in-progress {
+  color: var(--sd-color-data-amber);
+}
+
+.status-badge--resolved {
+  color: var(--sd-color-data-emerald);
+}
+
+.status-badge--closed {
+  color: var(--sd-color-slate-titanium-300);
+}
+
+@media (max-width: 960px) {
+  .ticket-table .col-requester,
+  .ticket-table td.col-requester {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ticket-table .col-technician,
+  .ticket-table td.col-technician {
+    display: none;
+  }
+
+  .ticket-subject__title {
+    white-space: normal;
+  }
+}
