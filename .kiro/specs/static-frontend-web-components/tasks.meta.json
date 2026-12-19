@@ -164,6 +164,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712923139
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712997171
       }
     ],
     "2.1 Crear `Assets/favicon.svg` y los 14 iconos SVG de `Assets/Icons/` con `currentColor` y `viewBox` uniformes": [
@@ -171,6 +176,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597182
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713015289
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713210226
       }
     ],
     "2.2 Crear `Assets/Static/Logo1.svg`, `Logo2.svg` y generar `logo-brand.png` con un script de Node (`zlib`) sin dependencias": [
@@ -178,6 +193,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597289
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713022272
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713211155
       }
     ],
     "2.3 Crear `stylesheet/tokens.css` (superficies, señales, neutros, datos, tipografías, espaciado 8px, radios, elevación, dimensiones de login), `base.css` y `main.css` con el orden exacto de `@import`": [
@@ -185,6 +210,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597437
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713035776
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713212649
       }
     ],
     "2.4 Crear las hojas compartidas `card`, `field`, `button`, `app-header`, `revenue-chart`, `role-dashboard` y `shadow-theme` en `stylesheet/components/`": [
@@ -192,6 +227,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597579
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713051794
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713214157
       }
     ],
     "2.5 Crear las 10 hojas por componente (`assigned-tickets`, `change-password-modal`, `role-assignment`, `technician-directory`, `ticket-assign`, `ticket-list`, `user-directory`, `user-form-modal`, `user-list`, `user-portal`) con insignias de estado y estilos de `<dialog>`": [
@@ -199,6 +244,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597708
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713067300
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713215444
       }
     ],
     "2.6 Crear `stylesheet/layouts/login.css`, `superadmin.css` y `user.css` (Page_Shell, sidebar responsive)": [
@@ -206,6 +261,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597814
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713232107
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713336811
       }
     ],
     "2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`": [
@@ -213,6 +278,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712597923
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713346929
       }
     ],
     "3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)": [
@@ -444,6 +514,13 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712601850
+      }
+    ],
+    "1. Hito 1: extender la configuración `.kiro/`": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797712997303
       }
     ]
   }

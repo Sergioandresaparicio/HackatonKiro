@@ -1,0 +1,269 @@
+/* Service Desk — Page_Shell (sidebar + cabecera + contenido) y páginas del portal ADMIN */
+
+/* Enlace de salto al contenido */
+.skip-link {
+  position: absolute;
+  top: var(--sd-space-sm);
+  left: var(--sd-space-sm);
+  z-index: 100;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font-size: var(--sd-font-size-sm);
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--sd-color-signal-coral);
+  border-radius: var(--sd-radius-md);
+  transform: translateY(-200%);
+  transition: transform var(--sd-transition-fast);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  color: #ffffff;
+  transform: translateY(0);
+}
+
+/* Contenedor del shell */
+.superadmin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--sd-color-surface-canvas);
+}
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* Sidebar (móvil: off-canvas) */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-lg);
+  width: var(--sd-sidebar-width);
+  max-width: 85vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--sd-space-lg) var(--sd-space-md);
+  overflow-y: auto;
+  background: var(--sd-color-surface-navy-deep);
+  border-right: 1px solid var(--sd-color-border);
+  transform: translateX(-100%);
+  transition: transform var(--sd-transition-fast), box-shadow var(--sd-transition-fast);
+}
+body.sidebar-open .sidebar,
+.sidebar.is-open,
+[data-sidebar].is-open {
+  transform: translateX(0);
+  box-shadow: var(--sd-elevation-float);
+}
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(1, 14, 36, 0.72);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+body:not(.sidebar-open) .sidebar-backdrop:not(.is-visible) {
+  display: none;
+}
+/* Con el sidebar abierto en móvil el fondo se muestra aunque conserve [hidden] */
+@media (max-width: 959.98px) {
+  body.sidebar-open .sidebar-backdrop[hidden] {
+    display: block !important;
+  }
+}
+
+/* Marca */
+.superadmin-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  padding: 0 var(--sd-space-sm);
+}
+.superadmin-brand__logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.superadmin-brand__name {
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-md);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--sd-color-text);
+  white-space: nowrap;
+}
+
+/* Navegación */
+.superadmin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-xs);
+  flex: 1;
+}
+.superadmin-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-sm);
+  min-height: 40px;
+  padding: var(--sd-space-sm) var(--sd-space-md);
+  font-size: var(--sd-font-size-sm);
+  font-weight: 500;
+  color: var(--sd-color-text-muted);
+  text-decoration: none;
+  border-radius: var(--sd-radius-md);
+  transition: background-color var(--sd-transition-fast), color var(--sd-transition-fast);
+}
+.superadmin-nav-link:hover {
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-elevated);
+}
+.superadmin-nav-link:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+.superadmin-nav-link__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  /* Iconos SVG de trazo negro → claros sobre fondo navy */
+  filter: invert(1) brightness(0.85);
+  opacity: 0.85;
+}
+.superadmin-nav-link--active,
+.superadmin-nav-link[aria-current="page"] {
+  color: var(--sd-color-text);
+  font-weight: 600;
+  background: var(--sd-color-signal-coral-muted);
+}
+.superadmin-nav-link--active::before,
+.superadmin-nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: 3px;
+  background: var(--sd-color-signal-coral);
+  border-radius: var(--sd-radius-pill);
+}
+.superadmin-nav-link--active .superadmin-nav-link__icon,
+.superadmin-nav-link[aria-current="page"] .superadmin-nav-link__icon {
+  filter: invert(1) brightness(1);
+  opacity: 1;
+}
+.superadmin-nav-link--danger {
+  margin-top: auto;
+  color: var(--sd-color-signal-coral-glow);
+}
+.superadmin-nav-link--danger:hover {
+  color: var(--sd-color-signal-coral-glow);
+  background: var(--sd-color-signal-coral-muted);
+}
+
+/* Columna principal */
+.app-shell__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--sd-space-lg) var(--sd-space-md);
+}
+.app-main:focus {
+  outline: none;
+}
+
+/* Cabecera de página */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sd-space-md);
+  margin-bottom: var(--sd-space-lg);
+}
+.page-header__text {
+  min-width: 0;
+}
+.page-title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-xl);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.page-subtitle {
+  margin: var(--sd-space-xs) 0 0;
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sd-space-sm);
+}
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sd-space-lg);
+}
+
+/* Dashboard ADMIN (superadmin.html) */
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-md);
+  min-width: 0;
+}
+.dashboard-section__title {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-size: var(--sd-font-size-lg);
+  font-weight: 700;
+}
+#revenue-chart {
+  display: block;
+  min-width: 0;
+  min-height: 320px;
+}
+
+/* Escritorio: sidebar fija como columna */
+@media (min-width: 960px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    max-width: none;
+    transform: none;
+    box-shadow: none;
+    transition: none;
+  }
+  .sidebar-backdrop {
+    display: none !important;
+  }
+  body.sidebar-open {
+    overflow: auto;
+  }
+  .app-main {
+    padding: var(--sd-space-xl) var(--sd-space-xl);
+  }
+  .page-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-title {
+    font-size: var(--sd-font-size-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .skip-link {
+    transition: none;
+  }
+}

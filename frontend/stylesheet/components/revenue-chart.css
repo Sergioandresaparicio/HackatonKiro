@@ -1,0 +1,144 @@
+/* Service Desk — RevenueChart (light DOM) de superadmin.html
+   El área usa el degradado <linearGradient id="chart-area-gradient"> definido dentro del SVG;
+   si no existe, se aplica un relleno cyan translúcido. */
+
+.revenue-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-lg);
+  min-width: 0;
+}
+
+.revenue-chart__kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sd-space-md);
+}
+
+.revenue-chart__plot {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  padding: var(--sd-space-md);
+  background: var(--sd-color-surface-navy-deep);
+  border: 1px solid var(--sd-color-border);
+  border-radius: var(--sd-radius-lg);
+  overflow: hidden;
+}
+
+.revenue-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  overflow: visible;
+}
+
+.revenue-chart .chart-line {
+  fill: none;
+  stroke: var(--sd-color-data-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.revenue-chart .chart-area {
+  fill: url(#chart-area-gradient) rgba(34, 211, 238, 0.16);
+  stroke: none;
+}
+
+.revenue-chart .chart-gradient__start {
+  stop-color: var(--sd-color-data-cyan);
+  stop-opacity: 0.35;
+}
+
+.revenue-chart .chart-gradient__end {
+  stop-color: var(--sd-color-data-cyan);
+  stop-opacity: 0;
+}
+
+.revenue-chart .chart-point {
+  fill: var(--sd-color-surface-canvas);
+  stroke: var(--sd-color-data-cyan);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: fill var(--sd-transition-fast), stroke var(--sd-transition-fast);
+}
+
+.revenue-chart .chart-point:hover,
+.revenue-chart .chart-point.is-active {
+  fill: var(--sd-color-data-cyan);
+}
+
+.revenue-chart .chart-point:focus {
+  outline: none;
+}
+
+.revenue-chart .chart-point:focus-visible {
+  fill: var(--sd-color-signal-coral);
+  stroke: var(--sd-color-slate-titanium-100);
+  stroke-width: 3;
+}
+
+.revenue-chart .chart-axis {
+  stroke: var(--sd-color-border-strong);
+  stroke-width: 1;
+}
+
+.revenue-chart .chart-grid {
+  stroke: var(--sd-color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.revenue-chart .chart-label {
+  fill: var(--sd-color-text-muted);
+  font-family: var(--sd-font-mono);
+  font-size: 11px;
+}
+
+.revenue-chart [data-chart-tooltip] {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: var(--sd-space-xs) var(--sd-space-sm);
+  font-family: var(--sd-font-mono);
+  font-size: var(--sd-font-size-xs);
+  white-space: nowrap;
+  color: var(--sd-color-text);
+  background: var(--sd-color-surface-elevated);
+  border: 1px solid var(--sd-color-border-strong);
+  border-radius: var(--sd-radius-sm);
+  box-shadow: var(--sd-elevation-float);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-100% - 8px));
+  transition: opacity var(--sd-transition-fast);
+}
+
+.revenue-chart [data-chart-tooltip].is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.revenue-chart__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  margin: 0;
+  padding: var(--sd-space-lg);
+  text-align: center;
+  font-size: var(--sd-font-size-sm);
+  color: var(--sd-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revenue-chart .chart-point,
+  .revenue-chart [data-chart-tooltip] {
+    transition: none;
+  }
+}

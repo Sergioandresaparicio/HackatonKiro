@@ -7,7 +7,7 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
 
 ## Tasks
 
-- [ ] 1. Hito 1: extender la configuración `.kiro/`
+- [x] 1. Hito 1: extender la configuración `.kiro/`
   - [x] 1.1 Añadir a `.kiro/steering/product.md` la sección `## Experiencia Web Estática y Flujos UI` (3 portales, `index.html`, cambio de clave obligatorio/voluntario, estados en español)
     - _Requirements: 1.1, 1.2_
   - [x] 1.2 Añadir a `.kiro/steering/tech.md` la sección `## Frontend Estático (Zero-Build Web Components)` (puerto 5500, prohibición de `file://`, stack y prohibiciones)
@@ -26,23 +26,23 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
     - _Requirements: 1.1, 1.11_
   - [x] 1.9 Verificar `.kiro/settings/mcp.json` y consultar `http://localhost:8051/v3/api-docs` con el MCP `fetch`; si no responde, contrastar con los controladores y DTOs de `backend/src` y registrar que el contraste en vivo no se ejecutó
     - _Requirements: 1.12, 2.1, 2.2, 2.3_
-  - [-] 1.10 Validar el formato de las specs modificadas, revisar `git status`/`git diff --staged` y crear el commit `docs(kiro): extend steering, specs, hooks, and skills for static frontend`
+  - [x] 1.10 Validar el formato de las specs modificadas, revisar `git status`/`git diff --staged` y crear el commit `docs(kiro): extend steering, specs, hooks, and skills for static frontend`
     - _Requirements: 23.8, 23.9, 23.10_
 
 - [ ] 2. Hito 2: assets y sistema visual
-  - [~] 2.1 Crear `Assets/favicon.svg` y los 14 iconos SVG de `Assets/Icons/` con `currentColor` y `viewBox` uniformes
+  - [x] 2.1 Crear `Assets/favicon.svg` y los 14 iconos SVG de `Assets/Icons/` con `currentColor` y `viewBox` uniformes
     - _Requirements: 4.1_
-  - [~] 2.2 Crear `Assets/Static/Logo1.svg`, `Logo2.svg` y generar `logo-brand.png` con un script de Node (`zlib`) sin dependencias
+  - [x] 2.2 Crear `Assets/Static/Logo1.svg`, `Logo2.svg` y generar `logo-brand.png` con un script de Node (`zlib`) sin dependencias
     - _Requirements: 4.1_
-  - [~] 2.3 Crear `stylesheet/tokens.css` (superficies, señales, neutros, datos, tipografías, espaciado 8px, radios, elevación, dimensiones de login), `base.css` y `main.css` con el orden exacto de `@import`
+  - [x] 2.3 Crear `stylesheet/tokens.css` (superficies, señales, neutros, datos, tipografías, espaciado 8px, radios, elevación, dimensiones de login), `base.css` y `main.css` con el orden exacto de `@import`
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6_
-  - [~] 2.4 Crear las hojas compartidas `card`, `field`, `button`, `app-header`, `revenue-chart`, `role-dashboard` y `shadow-theme` en `stylesheet/components/`
+  - [x] 2.4 Crear las hojas compartidas `card`, `field`, `button`, `app-header`, `revenue-chart`, `role-dashboard` y `shadow-theme` en `stylesheet/components/`
     - _Requirements: 4.7, 4.8_
-  - [~] 2.5 Crear las 10 hojas por componente (`assigned-tickets`, `change-password-modal`, `role-assignment`, `technician-directory`, `ticket-assign`, `ticket-list`, `user-directory`, `user-form-modal`, `user-list`, `user-portal`) con insignias de estado y estilos de `<dialog>`
+  - [x] 2.5 Crear las 10 hojas por componente (`assigned-tickets`, `change-password-modal`, `role-assignment`, `technician-directory`, `ticket-assign`, `ticket-list`, `user-directory`, `user-form-modal`, `user-list`, `user-portal`) con insignias de estado y estilos de `<dialog>`
     - _Requirements: 4.7, 16.6_
-  - [~] 2.6 Crear `stylesheet/layouts/login.css`, `superadmin.css` y `user.css` (Page_Shell, sidebar responsive)
+  - [x] 2.6 Crear `stylesheet/layouts/login.css`, `superadmin.css` y `user.css` (Page_Shell, sidebar responsive)
     - _Requirements: 4.7, 4.8_
-  - [~] 2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`
+  - [-] 2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`
     - _Requirements: 3.5, 4.1, 4.7, 23.8, 23.9_
 
 - [ ] 3. Hito 3: capa base JS y servicios
