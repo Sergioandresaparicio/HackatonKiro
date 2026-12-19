@@ -162,17 +162,6 @@
   border-left-color: var(--sd-color-data-amber);
 }
 
-.comment--internal .comment__header::after {
-  content: "Interna";
-  margin-left: auto;
-  padding: 0 var(--sd-space-sm);
-  border-radius: var(--sd-radius-pill);
-  background: var(--sd-color-data-amber);
-  color: var(--sd-color-surface-canvas);
-  font-size: var(--sd-font-size-xs);
-  font-weight: 600;
-}
-
 .comment-form {
   display: grid;
   gap: var(--sd-space-sm);

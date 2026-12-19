@@ -440,6 +440,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797713814415
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713877460
       }
     ],
     "4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)": [
@@ -447,6 +452,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712598965
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713899820
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714097392
       }
     ],
     "4.2 Implementar `<sd-user-list>` (`reload`, `notify`, `user-add-requested`) y `<sd-user-form-modal>` con `dialog.modal` (roles sin `ADMIN`, ocultar permisos heredados, `user-created`)": [
@@ -454,6 +469,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599114
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713913828
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714098923
       }
     ],
     "4.3 Implementar `<sd-user-directory>` con `#confirm-dialog`, `#edit-dialog` (chips de `effectivePermissions`) y `#reset-dialog` (`temporaryPassword`)": [
@@ -461,6 +486,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599256
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713926310
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714100374
       }
     ],
     "4.4 Implementar `<sd-role-assignment>` con `diffAccess`/`applyAccessChanges`, protección de `ADMIN`, `dialog.confirm` y panel CRUD de catálogo con reversión en `403`/`409`": [
@@ -468,6 +503,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599390
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713939835
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714101871
       }
     ],
     "4.5 Implementar `<sd-technician-directory>` con `#tech-edit-dialog` (`maxlength=\"100\"`) y `#confirm-dialog` (`409` inline)": [
@@ -475,6 +520,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599507
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713949961
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714102982
       }
     ],
     "4.6 Implementar `<sd-ticket-assign>` (etiquetas, orden por carga, assign/reassign con reintento único) y `<sd-ticket-list>` (tabla e insignias)": [
@@ -482,6 +537,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599622
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714119903
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714418115
       }
     ],
     "4.7 Implementar `<sd-technician-dashboard>` (KPIs, curva anual, cola por prioridad ES/EN) y `<sd-assigned-tickets>` (pestañas, `#search-input`, `#ticket-modal`, `START_PROGRESS`/`RESOLVE`, comentarios, historial \"Inicio\", `setFilter`)": [
@@ -489,6 +554,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599785
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714135375
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714420099
       }
     ],
     "4.8 Implementar `<sd-user-dashboard>` y `<sd-user-portal>` (`mode`, contadores, éxito, pestañas, `#mt-search`, `#mt-modal` con edición en `OPEN`, `CONFIRM_CLOSE`, filtro `INTERNAL`, `409` inline, formulario oculto en `CLOSED`)": [
@@ -496,6 +571,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599890
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714152858
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714421594
       }
     ],
     "4.9 Implementar `RevenueChart` (template, 4 KPIs, 12 meses reales del año actual, tooltip por puntero y foco, estado `empty`)": [
@@ -503,6 +588,16 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712599999
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714167409
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714422520
       }
     ],
     "4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`": [
@@ -510,6 +605,11 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797712600114
+      },
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797714435621
       }
     ],
     "5.1 Crear `index.html` (login, `#register-dialog`, `<sd-change-password-modal>`, Logo1/Logo2) y `Scripts/main.js` (payload `@`, `/api/auth/me`, sesión, primer ingreso, `getRedirectUrlForRole` sobre `homeForRole`)": [
@@ -689,6 +789,13 @@
         "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
         "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
         "timestamp": 1797713804695
+      }
+    ],
+    "3. Hito 3: capa base JS y servicios": [
+      {
+        "executionId": "ae0fb4ce-89a2-45f5-a219-78d5d0ef391b",
+        "chatSessionId": "sess_2e42eb5e-bc98-4e64-944a-a46059a6b7cb",
+        "timestamp": 1797713877634
       }
     ]
   }

@@ -45,7 +45,7 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x] 2.7 Verificar el inventario (18 assets, 23 CSS), los `@import` exact-case y crear el commit `feat(frontend-ui): add service desk svg assets and css design tokens`
     - _Requirements: 3.5, 4.1, 4.7, 23.8, 23.9_
 
-- [ ] 3. Hito 3: capa base JS y servicios
+- [x] 3. Hito 3: capa base JS y servicios
   - [x] 3.1 Crear `config/api.config.js` y `config/http-client.js` (`apiRequest`, `ApiError`, `extractMessage`, token explícito, red caída, `401` con limpieza y redirección)
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8_
   - [x] 3.2 Crear los 6 módulos `constants/messages*.es.js` con `errors.byStatus` y mapas ES/EN de categoría, prioridad, estado y transición
@@ -75,29 +75,29 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x]* 3.12 Escribir prueba de propiedad para `extractMessage` en `tests/frontend/http-client.test.mjs`
     - **Property 5: mensaje de errores de validación**
     - **Validates: Requirements 6.5**
-  - [-] 3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`
+  - [x] 3.13 Checkpoint: `node --check` sobre los módulos creados, `node --test tests/frontend` si existen pruebas, y commit `feat(frontend-core): add http client, session guard, validators, and api services`
     - _Requirements: 23.1, 23.8, 23.9_
 
 - [ ] 4. Hito 4: Web Components y modales `<dialog>`
-  - [~] 4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)
+  - [x] 4.1 Implementar `<sd-change-password-modal>` con `#change-pwd-dialog` y `promptChangePassword()` (bloqueo de `Escape` y backdrop si `voluntary: false`, cancelación con cierre de sesión)
     - _Requirements: 8.3, 9.1, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7_
-  - [~] 4.2 Implementar `<sd-user-list>` (`reload`, `notify`, `user-add-requested`) y `<sd-user-form-modal>` con `dialog.modal` (roles sin `ADMIN`, ocultar permisos heredados, `user-created`)
+  - [x] 4.2 Implementar `<sd-user-list>` (`reload`, `notify`, `user-add-requested`) y `<sd-user-form-modal>` con `dialog.modal` (roles sin `ADMIN`, ocultar permisos heredados, `user-created`)
     - _Requirements: 12.1, 12.2, 12.3, 12.5, 12.6, 12.7, 12.9, 12.10_
-  - [~] 4.3 Implementar `<sd-user-directory>` con `#confirm-dialog`, `#edit-dialog` (chips de `effectivePermissions`) y `#reset-dialog` (`temporaryPassword`)
+  - [x] 4.3 Implementar `<sd-user-directory>` con `#confirm-dialog`, `#edit-dialog` (chips de `effectivePermissions`) y `#reset-dialog` (`temporaryPassword`)
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7_
-  - [~] 4.4 Implementar `<sd-role-assignment>` con `diffAccess`/`applyAccessChanges`, protección de `ADMIN`, `dialog.confirm` y panel CRUD de catálogo con reversión en `403`/`409`
+  - [x] 4.4 Implementar `<sd-role-assignment>` con `diffAccess`/`applyAccessChanges`, protección de `ADMIN`, `dialog.confirm` y panel CRUD de catálogo con reversión en `403`/`409`
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8_
-  - [~] 4.5 Implementar `<sd-technician-directory>` con `#tech-edit-dialog` (`maxlength="100"`) y `#confirm-dialog` (`409` inline)
+  - [x] 4.5 Implementar `<sd-technician-directory>` con `#tech-edit-dialog` (`maxlength="100"`) y `#confirm-dialog` (`409` inline)
     - _Requirements: 8.8, 15.1, 15.2, 15.3, 15.4, 15.5_
-  - [~] 4.6 Implementar `<sd-ticket-assign>` (etiquetas, orden por carga, assign/reassign con reintento único) y `<sd-ticket-list>` (tabla e insignias)
+  - [x] 4.6 Implementar `<sd-ticket-assign>` (etiquetas, orden por carga, assign/reassign con reintento único) y `<sd-ticket-list>` (tabla e insignias)
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6_
-  - [~] 4.7 Implementar `<sd-technician-dashboard>` (KPIs, curva anual, cola por prioridad ES/EN) y `<sd-assigned-tickets>` (pestañas, `#search-input`, `#ticket-modal`, `START_PROGRESS`/`RESOLVE`, comentarios, historial "Inicio", `setFilter`)
+  - [x] 4.7 Implementar `<sd-technician-dashboard>` (KPIs, curva anual, cola por prioridad ES/EN) y `<sd-assigned-tickets>` (pestañas, `#search-input`, `#ticket-modal`, `START_PROGRESS`/`RESOLVE`, comentarios, historial "Inicio", `setFilter`)
     - _Requirements: 17.3, 17.4, 17.5, 17.6, 17.7, 19.3_
-  - [~] 4.8 Implementar `<sd-user-dashboard>` y `<sd-user-portal>` (`mode`, contadores, éxito, pestañas, `#mt-search`, `#mt-modal` con edición en `OPEN`, `CONFIRM_CLOSE`, filtro `INTERNAL`, `409` inline, formulario oculto en `CLOSED`)
+  - [x] 4.8 Implementar `<sd-user-dashboard>` y `<sd-user-portal>` (`mode`, contadores, éxito, pestañas, `#mt-search`, `#mt-modal` con edición en `OPEN`, `CONFIRM_CLOSE`, filtro `INTERNAL`, `409` inline, formulario oculto en `CLOSED`)
     - _Requirements: 8.5, 8.6, 8.7, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9, 19.3_
-  - [~] 4.9 Implementar `RevenueChart` (template, 4 KPIs, 12 meses reales del año actual, tooltip por puntero y foco, estado `empty`)
+  - [x] 4.9 Implementar `RevenueChart` (template, 4 KPIs, 12 meses reales del año actual, tooltip por puntero y foco, estado `empty`)
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5_
-  - [~] 4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`
+  - [-] 4.10 Checkpoint: verificar en los 13 archivos el patrón común (Shadow DOM único, `#requestId`, `disconnectedCallback`, 4 estados, a11y, `customElements.get`, `escapeHtml`, `!dialog.open`, sin `alert/confirm/prompt`), `node --check` y commit `feat(frontend-components): implement shadow dom web components and modals`
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 23.8_
 
 - [ ] 5. Hito 5: páginas HTML y controladores
