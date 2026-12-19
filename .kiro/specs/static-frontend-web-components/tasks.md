@@ -120,7 +120,7 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
   - [x] 6.2 Revisar staging y crear el commit `docs(readme): document static frontend serving and kiro powers`
     - _Requirements: 23.8, 23.9_
 
-- [ ] 7. Hito 7: bucle de auditoría y cierre
+- [x] 7. Hito 7: bucle de auditoría y cierre
   - [x] 7.1 Ejecutar `node --check` sobre todo `frontend/Scripts/**/*.js`, `node --test tests/frontend` si existe, y contar el inventario (12 HTML, 18 assets, 23 CSS, 42 JS, sin `package.json` ni `node_modules/`)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 23.1_
   - [x] 7.2 Ejecutar la verificación exact-case de `src`, `href`, `import`, `@import` y `attachStyles()` con un script de Node de un solo uso
@@ -133,7 +133,8 @@ Plan en 7 hitos. Cada hito termina con verificación y un commit Conventional Co
     - _Requirements: 23.5_
   - [x] 7.6 Ejecutar `./gradlew clean test` y sincronizar `.kiro/specs/**/tasks.md`, steering, hooks y skills, marcando `[x]` solo lo implementado y verificado
     - _Requirements: 1.6, 1.7, 23.6_
-  - [ ] 7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio
+  - [x] 7.7 Repetir 7.1–7.6 hasta una pasada sin ediciones; crear el commit `chore(specs): sync frontend tasks and finalize audit` (o `fix(frontend): ...` si hubo correcciones) y confirmar `git log --oneline` y `git status` limpio
+    - _Verificado: pasada final sin ediciones de código — Gradle 24/24 con 0 warnings, `node --check` 42/42, 361 rutas exact-case, 0 `alert()`, 0 `showModal()` sin guarda, 34/34 endpoints, `node --test` 20/20_
     - _Requirements: 23.7, 23.8, 23.9, 23.10_
 
 ## Notes

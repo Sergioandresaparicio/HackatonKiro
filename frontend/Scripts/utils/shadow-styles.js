@@ -35,6 +35,22 @@ export function attachStyles(root, componentCss) {
 }
 
 /**
+ * Añade `html` al final de `root` (ShadowRoot o Element).
+ * ShadowRoot no implementa insertAdjacentHTML (solo existe en Element): el marcado
+ * se parsea en un <template> y su contenido se anexa. Todo dato dinámico incluido
+ * en `html` debe pasar antes por escapeHtml().
+ * @param {ShadowRoot|Element} root
+ * @param {string} html
+ * @returns {ShadowRoot|Element} el mismo `root`
+ */
+export function appendHtml(root, html) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  root.append(template.content);
+  return root;
+}
+
+/**
  * Escapa &, <, >, " y ' para interpolar de forma segura en innerHTML.
  * @param {unknown} value
  * @returns {string}

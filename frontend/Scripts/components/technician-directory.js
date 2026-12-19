@@ -3,7 +3,7 @@
  * Diálogos `#tech-edit-dialog` (perfil) y `#confirm-dialog` (baja, `409` inline).
  * Requirements 8.8, 15.1–15.5, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import {
   listTechnicians,
   updateTechnicianProfile,
@@ -88,8 +88,8 @@ class SdTechnicianDirectory extends HTMLElement {
     const options = AVAILABILITY_OPTIONS.map(
       (o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`,
     ).join("");
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<header class="toolbar">
         <h2 class="sd-dialog__title" id="td-title">${escapeHtml(T.directoryTitle)}</h2>
       </header>

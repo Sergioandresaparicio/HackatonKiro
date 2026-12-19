@@ -2,7 +2,7 @@
  * <sd-role-assignment>: asignación de rol único y permisos adicionales por usuario,
  * más el panel de catálogo de roles y permisos. Requirements 14.1–14.8, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import { diffAccess } from "../utils/access-diff.js";
 import { listUsers } from "../services/user.service.js";
 import { applyAccessChanges } from "../services/access.service.js";
@@ -445,8 +445,8 @@ class SdRoleAssignment extends HTMLElement {
 
   #mountDialog() {
     if (this.#root.querySelector("#ra-confirm-dialog")) return;
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<dialog id="ra-confirm-dialog" class="confirm sd-dialog" aria-labelledby="ra-confirm-title"
           aria-describedby="ra-confirm-body">
         <header class="sd-dialog__header">

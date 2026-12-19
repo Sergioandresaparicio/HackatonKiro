@@ -3,7 +3,7 @@
  * Emite `user-add-requested`; expone `reload()` y `notify(message)`.
  * Requirements 12.1, 12.2, 12.3, 20.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import { listUsers } from "../services/user.service.js";
 import { listRoles } from "../services/role.service.js";
 import { toUserViews } from "../mappers/user-view.mapper.js";
@@ -78,8 +78,8 @@ class SdUserList extends HTMLElement {
   }
 
   #renderShell() {
-    this.#root.insertAdjacentHTML(
-      "beforeend",
+    appendHtml(
+      this.#root,
       `<header class="ul-header">
         <h2 class="ul-header__title" id="ul-title">${escapeHtml(USERS_MESSAGES.title)}</h2>
         <button type="button" class="btn btn--primary" data-action="add">

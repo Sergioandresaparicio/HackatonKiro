@@ -35,6 +35,8 @@ PASSWORD_PATTERN = ^(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{6,}$
 
 - `SecurityConfig`: `permitAll()` **solo** en `/api/auth/login`, `/api/auth/register`,
   `/swagger-ui.html`, `/swagger-ui/**`, `/v3/api-docs`, `/v3/api-docs/**`, `/v3/api-docs.yaml`.
+  Además se permiten los despachos internos `DispatcherType.ERROR`/`FORWARD` (no son rutas de
+  negocio) para que un 404/405 con JWT válido no se convierta en 401 al reenviarse a `/error`.
   Todo lo demás `authenticated()` y cada endpoint con `@PreAuthorize`.
 - Sesión stateless, CSRF deshabilitado, CORS activo.
 - `authenticationEntryPoint` → JSON `401` (sin token, JWT inválido o expirado).

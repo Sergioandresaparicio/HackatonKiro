@@ -3,7 +3,7 @@
  * Editar (#edit-dialog), restablecer clave (#reset-dialog) y eliminar (#confirm-dialog).
  * Requirements 13.1–13.7, 8.3, 20, 21.
  */
-import { attachStyles, escapeHtml } from "../utils/shadow-styles.js";
+import { appendHtml, attachStyles, escapeHtml } from "../utils/shadow-styles.js";
 import {
   listUsers,
   updateUser,
@@ -151,7 +151,7 @@ class SdUserDirectory extends HTMLElement {
       this.#root = this.attachShadow({ mode: "open" });
       this.#ready = attachStyles(this.#root, "user-directory.css");
       await this.#ready;
-      this.#root.insertAdjacentHTML("beforeend", TEMPLATE);
+      appendHtml(this.#root, TEMPLATE);
       this.#root.addEventListener("click", (e) => this.#onClick(e));
       this.#root.addEventListener("submit", (e) => this.#onSubmit(e));
       this.#root.querySelector("#ud-search").addEventListener("input", (e) => {
